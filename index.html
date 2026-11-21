@@ -5884,41 +5884,41 @@ const MIROVINE_FIN = [
   [2028, 11.0, 6.8, 'projekcija']
 ];
 
-// 2. stup: HANFA, mjesečno izvješće (rujan 2026.) + zakonska ograničenja.
+// 2. stup: HANFA, mjesečno izvješće (listopad 2026.) + zakonska ograničenja.
 // Izvor: HANFA, mjesečno izvješće (xlsx), vidi PODACI-KALKULATORI.md za mapu listova.
 // prinos12 = zadnjih 12 mjeseci, ytd = od početka godine, prinos10 = prosječni
-// godišnji u zadnjih 10 godina. Prve dvije su iz rujna 2026.; desetogodišnji
+// godišnji u zadnjih 10 godina. Prve dvije su iz listopada 2026.; desetogodišnji
 // prosjek je okvirna vrijednost dok se ne poveže s listom 6.
-// ── SVE BROJKE ISPOD SU IZ HANFA-INA MJESEČNOG IZVJEŠĆA mi-10_26.xlsx ────
-// (podaci za rujan 2026.). Mapa listova je u PODACI-KALKULATORI.md.
+// ── SVE BROJKE ISPOD SU IZ HANFA-INA MJESEČNOG IZVJEŠĆA mi-11_26.xlsx ────
+// (podaci za listopad 2026.). Mapa listova je u PODACI-KALKULATORI.md.
 // Tablica 1.1 članstvo · 1.2 članovi po dobi · 1.8 neto imovina ·
 // 1.9 MIREX prinosi.
-// Zadnje objavljeno mjesečno izvješće HANFA-e (mi-10_26.xlsx = podaci za
-// rujan) — premješteno ovamo (bilo uz ZADNJE_HNB) da je STUP3.razdoblje
+// Zadnje objavljeno mjesečno izvješće HANFA-e (mi-11_26.xlsx = podaci za
+// listopad) — premješteno ovamo (bilo uz ZADNJE_HNB) da je STUP3.razdoblje
 // može čitati kao konstantu, isti obrazac kao ZADNJE_HZMO prije STUP1.
-const ZADNJE_HANFA = 'rujan 2026.';
+const ZADNJE_HANFA = 'listopad 2026.';
 const STUP2 = [
-  { k: 'A', clanova: 585490, imovinaMil: 1917.9, prinos12: 15.23, ytd: 12.56, prinos10: 8.67,
+  { k: 'A', clanova: 591868, imovinaMil: 1962.0, prinos12: 13.56, ytd: 12.28, prinos10: 8.51,
     limit: 'najviše 70 % u dionice' },
-  { k: 'B', clanova: 1772952, imovinaMil: 25642.2, prinos12: 8.00, ytd: 6.41, prinos10: 5.26,
+  { k: 'B', clanova: 1771153, imovinaMil: 25816.1, prinos12: 7.45, ytd: 6.77, prinos10: 5.19,
     limit: 'najviše 40 % u dionice' },
-  { k: 'C', clanova: 71054, imovinaMil: 1424.7, prinos12: 0.32, ytd: -0.02, prinos10: 2.20,
+  { k: 'C', clanova: 69659, imovinaMil: 1402.0, prinos12: 0.40, ytd: 0.39, prinos10: 2.09,
     limit: 'najviše 10 % u dionice, najmanje 60 % u obveznice' }
 ];
-const STUP2_UK = 2429496;          // Tablica 1.1, kraj rujna 2026.
+const STUP2_UK = 2432680;          // Tablica 1.1, kraj listopada 2026.
 // Tablica 1.2: zbroj članova kategorije B u dobnim skupinama ispod 55 godina
-// (≤18 320 · 19-24 5.722 · 25-29 125.868 · 30-34 214.716 · 35-39 261.651 ·
-//  40-44 296.806 · 45-49 298.005 · 50-54 257.098)
-const STUP2_B_ISPOD55 = 1460186;
+// (≤18 348 · 19-24 5.648 · 25-29 122.629 · 30-34 214.001 · 35-39 260.751 ·
+//  40-44 296.430 · 45-49 297.986 · 50-54 257.271)
+const STUP2_B_ISPOD55 = 1455064;
 
-// 3. stup: HANFA (rujan 2026.) + Zakon o dobrovoljnim mirovinskim fondovima.
-// HANFA mi-10_26.xlsx, rujan 2026.: tablice 1.11 i 1.18 (članstvo),
+// 3. stup: HANFA (listopad 2026.) + Zakon o dobrovoljnim mirovinskim fondovima.
+// HANFA mi-11_26.xlsx, listopad 2026.: tablice 1.11 i 1.18 (članstvo),
 // 1.15 i 1.22 (neto imovina otvorenih i zatvorenih dobrovoljnih fondova).
 const STUP3 = {
-  otvoreni: 465630, zatvoreni: 51931,
-  clanovi: 465630 + 51931,
-  imovinaOtvoreni: 1512.59, imovinaZatvoreni: 305.69, // mil €
-  imovina: (1512.59 + 305.69) / 1000,
+  otvoreni: 467706, zatvoreni: 52170,
+  clanovi: 467706 + 52170,
+  imovinaOtvoreni: 1528.20, imovinaZatvoreni: 308.55, // mil €
+  imovina: (1528.20 + 308.55) / 1000,
   poticaj: 15, poticajMax: 99.54,
   razdoblje: ZADNJE_HANFA
 };
