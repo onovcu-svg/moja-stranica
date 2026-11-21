@@ -225,11 +225,22 @@ Tablica 1.1 članstvo · 1.2 po dobi · 1.8 imovina OMF · 1.9 prinosi MIREX ·
 
 ### Što se mijenja
 `STUP2` (3 kategorije × članovi, imovina, tri prinosa) · `STUP2_UK` ·
-`STUP2_B_ISPOD55` · `STUP3` (otvoreni, zatvoreni, imovina, poticaji) ·
-`ZADNJE_HANFA`
+`STUP2_B_ISPOD55` (uz komentar s raspodjelom) · `ZADNJE_HANFA` · `STUP3`, i to
+RUČNO, sva ova polja:
 
-`STUP3.clanovi` i `STUP3.imovina` se **ne diraju** — izračunavaju se.
-`STUP3.razdoblje` čita `ZADNJE_HANFA`.
+- `otvoreni` i `zatvoreni` (članovi, tablice 1.11 i 1.18)
+- `imovinaOtvoreni` i `imovinaZatvoreni` (neto imovina u mil €, tablice 1.15 i 1.22)
+- `clanovi`, upisan kao zbroj dvaju gornjih brojeva (`467706 + 52170`)
+- `imovina`, upisana kao `(imovinaOtvoreni + imovinaZatvoreni) / 1000`
+
+> **`STUP3.clanovi` i `STUP3.imovina` NISU izvedeni.** Isti brojevi stoje u
+> poljima `otvoreni`/`zatvoreni` i u zbroju, kao zasebni literali. Ako se
+> promijene samo `otvoreni` i `zatvoreni`, zbroj ostaje star i
+> `{STUP3_CLANOVI}`, `{STUP3_IMOVINA}` i „po članu" tiho pokazuju prošli mjesec.
+
+Ne diraju se: `STUP3.poticaj` i `poticajMax` (ne dolaze iz mjesečnog izvješća,
+vrijednosti su iz Zakona o dobrovoljnim mirovinskim fondovima) te
+`STUP3.razdoblje`, koji čita `ZADNJE_HANFA`.
 
 ---
 
