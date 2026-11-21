@@ -7,8 +7,9 @@ odakle. Prije svake izmjene brojke: otvori izvor, prepiši, zapiši razdoblje.
 **Pravilo: isključivo primarni izvor (DZS, HNB, HZMO, HANFA, APN, NN).
 Nikad medijski portal, nikad agregator, nikad drugi kalkulator.**
 
-Zadnja potpuna provjera: 21. 8. 2026. (inflacija ažurirana 19. 10. 2026. na rujan;
-mirovinski fondovi, plaće i HZMO ažurirani 21. 10. 2026.)
+Zadnja potpuna provjera: 21. 8. 2026. (inflacija i mirovinski fondovi (HANFA) ažurirani
+22. 11. 2026. na listopad; plaće i HZMO ažurirani 21. 10. 2026.; plaće za rujan nisu
+objavljene do 22. 11. 2026.)
 
 ---
 
@@ -16,8 +17,9 @@ mirovinski fondovi, plaće i HZMO ažurirani 21. 10. 2026.)
 
 - Izvor: DZS, priopćenja "Indeksi potrošačkih cijena"
 - Pregled: https://podaci.dzs.hr/hr/podaci/cijene/
-- Zadnje korišteno: rujan 2026. — CIJ-2026-1-1/9, https://podaci.dzs.hr/2026/hr/121033
-  (prethodno kolovoz 2026. — CIJ-2026-1-1/8, https://podaci.dzs.hr/2026/hr/121029;
+- Zadnje korišteno: listopad 2026. — CIJ-2026-1-1/10, https://podaci.dzs.hr/2026/hr/120907
+  (prethodno rujan 2026. — CIJ-2026-1-1/9, https://podaci.dzs.hr/2026/hr/121033;
+  kolovoz 2026. — CIJ-2026-1-1/8, https://podaci.dzs.hr/2026/hr/121029;
   srpanj 2026. — https://podaci.dzs.hr/2026/hr/121443)
 - Ritam: prva procjena ~1. u mjesecu, KONAČNI podaci ~15.
 - **Koristiti konačne, ne prvu procjenu.** Šifra `1-1` = mjesečna (konačna)
@@ -59,11 +61,29 @@ mirovinski fondovi, plaće i HZMO ažurirani 21. 10. 2026.)
   doprinosa (Σw·r/100) = 4,62 %, zbroj DZS-ovih objavljenih doprinosa 4,64 pp,
   naslovna stopa 4,7 % — isto očekivano odstupanje (−0,08 odnosno −0,06 pp).
   HICP za rujan: 4,3 % godišnje, 0,0 % mjesečno (NE koristi se).
+- Provjereno 22.11.2026: godišnje 4,9 %, mjesečno +0,7 % — objavljeno
+  16.11.2026. (CIJ-2026-1-1/10, https://podaci.dzs.hr/2026/hr/120907). Pročitano iz
+  sirovog HTML-a stranice priopćenja (tablica 1), ne iz medijskog prepisa.
+  **Status podatka:** prva procjena za listopad je CIJ-2026-1-2/10 (4.11.2026.,
+  u popisu objava označena "prva procjena"); 16.11. objavljen je CIJ-2026-1-1/10
+  bez te oznake (šifra 1-1, isto kao u prethodnim mjesecima).
+  Svih 13 stopa (CPI, ECOICOP ver. 2, X. 2026. / X. 2025.): Prijevoz +17,3 %,
+  Stanovanje, voda, električna energija, plin i ostala goriva +11,7 %, Restorani
+  i usluge smještaja +5,9 %, Rekreacija, sport i kultura +5,1 %, Zdravstvo
+  +4,8 %, Usluge osiguranja i financijske usluge +4,4 %, Alkoholna pića i duhan
+  +3,8 %, Osobna njega, socijalna zaštita i razna roba i usluge +3,7 %, Usluge
+  obrazovanja +3,5 %, Informacije i komunikacije +2,8 %, Hrana i bezalkoholna
+  pića −0,4 %, Pokućstvo −0,3 %, Odjeća i obuća −7,1 %. Tri stope koje su
+  stigle iz medija (Prijevoz, Stanovanje, Hrana) poklapaju se s tablicom.
+  Ponderi identični rujanskim, red po red (svih 13 i ukupno 1 000,00). Zbroj
+  doprinosa (Σw·r/100) = 4,85 %, zbroj DZS-ovih objavljenih doprinosa 4,84 pp,
+  naslovna stopa 4,9 % — isto očekivano odstupanje (−0,05 odnosno −0,06 pp).
+  HICP za listopad: 4,4 % godišnje, 0,3 % mjesečno (NE koristi se).
 - **Brojke izvedene iz CPI-ja i upisane RUČNO** (ne preko tokena) mijenjaju se
-  zajedno s njim: `FAQ` niz (4,7 %, 10.000,00 € → 6.317,32 €; JSON-LD se zatim
+  zajedno s njim: `FAQ` niz (4,9 %, 10.000,00 € → 6.197,91 €; JSON-LD se zatim
   regenerira `node scripts/gen-faq-jsonld.js`) te `CALC_META.inflacija.faq`
-  (realni prinos oročenja približno −3,4 % = 1,0115 / 1,047 − 1; "10.000 / 1,047^10
-  ≈ 6.317,32 €"). Samo stopa u tim tekstovima dolazi tokenom `{CPI}`.
+  (realni prinos oročenja približno −3,6 % = 1,0115 / 1,049 − 1; "10.000 / 1,049^10
+  ≈ 6.197,91 €"). Samo stopa u tim tekstovima dolazi tokenom `{CPI}`.
 - **HICP (harmonizirani indeks) NIJE CPI** — u istom priopćenju, u tablici T3,
   stoji i harmonizirana stopa (za srpanj 2026: 3,6 % godišnje, +0,6 %
   mjesečno). Lako se zamijeni s CPI-jem jer su brojevi blizu i u istom
@@ -118,6 +138,12 @@ mirovinski fondovi, plaće i HZMO ažurirani 21. 10. 2026.)
   `[2026, 1543, 1336, 2180, 1850]`. `STUP1.prosjecnaPlaca`/`prosjecnaBruto`
   (HZMO) NISU dirani — HZMO još nije objavio rujansku statistiku, a
   kolovoška (`STUP1`) računa sa srpanjskom plaćom (1.540 €).
+- Provjereno 22.11.2026: priopćenje RAD-2026-1-1/9 (rujan 2026.) još NIJE
+  objavljeno. Na popisu objava (podaci.dzs.hr/hr/podaci/trziste-rada/) kartica
+  ima planirani datum objavljivanja 23.11.2026. i nema priloga za preuzimanje;
+  zadnje objavljeno je RAD-2026-1-1/8 (kolovoz 2026., 21.10.2026.). Portal ostaje
+  na kolovozu: `ZADNJE_PLACE`, `TRZISTE.placaProsjek` i `PLACE_GOD` nisu
+  mijenjani.
 - Minimalna bruto plaća: Uredba Vlade RH, NN 132/2025 → 1.050,00 € za 2026.
   https://mrosp.gov.hr/vijesti/minimalna-placa-za-2026-godinu-1-050-eura-bruto/13826
   Mijenja se jednom godišnje, uredbom u listopadu za sljedeću godinu.
@@ -327,8 +353,11 @@ mirovinski fondovi, plaće i HZMO ažurirani 21. 10. 2026.)
 - Izvor: HANFA, mjesečno izvješće
 - Pregled svih mjesečnih izvješća: https://www.hanfa.hr/statistika/mjesecna-izvjesca/
 - RSS (globalan, sve HANFA vijesti, ne samo statistika): https://hanfa.hr/rss
-- Zadnje korišteno: rujan 2026. — https://hanfa.hr/vijesti/mjesecno-izvjesce-za-rujan-2026
-  (prethodno kolovoz 2026. — https://hanfa.hr/vijesti/mjesecno-izvjesce-za-kolovoz-2026)
+- Zadnje korišteno: listopad 2026. — xlsx `mi-11_26.xlsx`
+  (https://www.hanfa.hr/media/nhfjep4g/mi-11_26.xlsx); priopćenje za listopad još
+  nije na popisu izvješća (adresa .../mjesecno-izvjesce-za-listopad-2026/ vraća 404)
+  (prethodno rujan 2026. — https://hanfa.hr/vijesti/mjesecno-izvjesce-za-rujan-2026;
+  kolovoz 2026. — https://hanfa.hr/vijesti/mjesecno-izvjesce-za-kolovoz-2026)
 - Ritam: mjesečno
 - Provjereno 18.8.2026: kategorija B 73,73 % (A 23,16 %, C 3,11 %),
   neto imovina OMF-ova 28,7 mlrd € — poklapa se.
@@ -358,6 +387,25 @@ mirovinski fondovi, plaće i HZMO ažurirani 21. 10. 2026.)
   517.561 članova; neto imovina 1.512,59 mil € (ODMF) + 305,69 mil € (ZDMF)
   = 1,82 mlrd €. Prvi put da je neka vrijednost u `STUP2` negativna (C,
   `ytd` −0,02 %): prikazuje se s predznakom, bez boje i strelice.
+- Provjereno 22.11.2026 (xlsx `mi-11_26.xlsx`, 2.348.051 B, s hanfa.hr; tablice
+  1.1, 1.2, 1.8, 1.9, 1.11, 1.15, 1.18, 1.22): OMF ukupno 2.432.680 članova
+  (A 591.868 = 24,33 %, B 1.771.153 = 72,81 %, C 69.659 = 2,86 %), neto imovina
+  A 1.962,0 / B 25.816,1 / C 1.402,0 mil € (zbroj 29,2 mlrd €). MIREX 12 mj. /
+  od početka godine / 10 god.: A 13,56 / 12,28 / 8,51 %, B 7,45 / 6,77 / 5,19 %,
+  C 0,40 / 0,39 / 2,09 % — poklapa se doslovno. `STUP2_B_ISPOD55` = 1.455.064
+  (zbroj tablice 1.2, B, dobi ≤18 do 50-54: 348 · 5.648 · 122.629 · 214.001 ·
+  260.751 · 296.430 · 297.986 · 257.271). DMF: 467.706 ODMF + 52.170 ZDMF =
+  519.876 članova; neto imovina 1.528,20 mil € (ODMF) + 308,55 mil € (ZDMF) =
+  1,84 mlrd €. Kategorija C se vratila u plus od početka godine (`ytd` −0,02 →
+  +0,39 %); kategorija A: prinos zadnjih 12 mjeseci 15,23 → 13,56 %.
+  HZMO (1. stup) nije dirano: stranica statistike i dalje pokazuje rujan 2026.,
+  pa banner na `/pokazatelji/mirovine` sad prikazuje "rujan 2026. / listopad 2026."
+  (`ZADNJE_HZMO` i `ZADNJE_HANFA` su odvojeni, v. odjeljak "Mirovine (1. stup)").
+  **Napomena uz unos:** `STUP3.clanovi` i `STUP3.imovina` u kodu su zasebno
+  upisani zbrojevi (`467706 + 52170`, `(1528.20 + 308.55) / 1000`), ne izvode se iz
+  `otvoreni`/`zatvoreni`/`imovinaOtvoreni`/`imovinaZatvoreni`. Pri svakom ažuriranju
+  treba promijeniti oba mjesta (AZURIRANJE.md tvrdi da se ta dva polja
+  izračunavaju, što za kod nije točno).
 
 ## Nekretnine — indeks cijena
 
