@@ -106,7 +106,10 @@ async function dohvatiLatest(apiKey, channelId) {
     uploadsId = c.items && c.items[0] && c.items[0].contentDetails && c.items[0].contentDetails.relatedPlaylists && c.items[0].contentDetails.relatedPlaylists.uploads;
     if (!uploadsId) throw new Error('uploads_playlist_not_found');
   }
-  const p = await yt('playlistItems', { part: 'contentDetails', playlistId: uploadsId, maxResults: 15 }, apiKey);
+  // 50 kandidata (maksimum), ne 15: kanal objavljuje puno Shortsa (u 15 najnovijih
+  // uploada bilo ih je 12, pa je ostajalo točno 3 duga). Kvota je ista: i
+  // playlistItems.list i videos.list koštaju po 1 jedinicu, videos.list prima do 50 ID-eva.
+  const p = await yt('playlistItems', { part: 'contentDetails', playlistId: uploadsId, maxResults: 50 }, apiKey);
   const ids = (p.items || []).map((i) => i.contentDetails && i.contentDetails.videoId).filter(Boolean);
   return izlaz(duge(await detalji(ids, apiKey), 'latest'));
 }
