@@ -3672,6 +3672,7 @@
           <div style="font-weight:300;font-size:12.5px;color:var(--soft);margin-top:16px;line-height:1.55;text-align:center;text-wrap:pretty">{{ nek.kuceTxt }}</div>
         </div>
         <div style="font-weight:300;font-size:11px;color:var(--soft);margin-top:16px;padding-top:10px;border-top:1px solid var(--line)">{{ src.dzsHpi }}</div>
+        <sc-if value="{{ nek.hpiPrivremen }}"><div style="font-weight:300;font-size:11px;color:var(--soft);margin-top:4px">{{ nek.hpiNapomena }}</div></sc-if>
       </div>
 
       <div style="margin-top:clamp(20px,3vh,28px);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.8vw,28px)">
@@ -3693,6 +3694,7 @@
         <div style="font-weight:600;font-size:16.5px;letter-spacing:-.025em;margin-bottom:10px">Aktivnost tržišta</div>
         <div style="font-weight:300;font-size:13.5px;line-height:1.6;color:var(--soft);text-wrap:pretty">Prodano je 33,3 % manje stambenih objekata nego u istom razdoblju godinu prije. Njihova ukupna vrijednost manja je za 24,5 % ({{ nek.aktRazdoblje }}).</div>
         <div style="font-weight:300;font-size:11px;color:var(--soft);margin-top:18px;padding-top:10px;border-top:1px solid var(--line)">Izvor: DZS, indeksi cijena stambenih objekata · {{ nek.aktRazdoblje }}</div>
+        <sc-if value="{{ nek.hpiPrivremen }}"><div style="font-weight:300;font-size:11px;color:var(--soft);margin-top:4px">{{ nek.hpiNapomena }}</div></sc-if>
       </div>
       </sc-if>
 
@@ -5949,6 +5951,11 @@ const HPI_GOD = [
 const HPI_GOD_NEPUNA = 2026;
 const HPI_PUNE = HPI_GOD_NEPUNA == null ? HPI_GOD : HPI_GOD.filter((r) => r[0] !== HPI_GOD_NEPUNA);
 const ZADNJE_HPI = 'drugo tromjesečje 2026.';
+// DZS je zadnje tromjesecje oznacio PRIVREMENIM podacima (u priopcenju, uz
+// izvor). Dok je true, napomena se prikazuje uz izvor na kartici nekretnina i
+// kartici Aktivnost trzista. Postaviti na false kad DZS podatak potvrdi/revidira
+// (iduce tromjesecno priopcenje) - i tada provjeriti vrijedi li oznaka za novo razdoblje.
+const HPI_PRIVREMEN = true;
 
 // ── KAMATNE STOPE KREDITNIH INSTITUCIJA ──────────────────────
 // Izvor: HNB, Tablica G2 "Kamatne stope kreditnih institucija na kredite
@@ -10507,7 +10514,9 @@ class Component extends DCLogic {
         // IZVORI.md, "Nekretnine - aktivnost trzista". Razdoblje zamjenske
         // kartice vezano na ZADNJE_HPI, ne hardkodirano, jer brojke dolaze
         // iz istog DZS priopcenja kao HPI_RAST i azuriraju se zajedno.
-        aktRazdoblje: ZADNJE_HPI
+        aktRazdoblje: ZADNJE_HPI,
+        hpiPrivremen: HPI_PRIVREMEN,
+        hpiNapomena: 'DZS je podatke za ' + ZADNJE_HPI + ' označio privremenima.'
       },
       jeMirovine: s.pokKat === 'mirovine',
       jePlace: s.pokKat === 'place',
