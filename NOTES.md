@@ -4,7 +4,7 @@ Radni dnevnik projekta. Odluke, ograničenja i otvorene stavke.
 **Claude Code: pročitaj ovaj file prije svakog većeg zadatka i ažuriraj ga kad
 se donese nova odluka ili zatvori stavka.**
 
-Zadnje ažuriranje: 12. 11. 2026.
+Zadnje ažuriranje: 6. 12. 2026.
 
 ---
 
@@ -566,6 +566,36 @@ Zadnje ažuriranje: 12. 11. 2026.
     `58a3aa5`). Provjereno: "← Svi kalkulatori" iz kalkulatora, otvaranje i
     zatvaranje PDF pregleda. Funkcija `scrollActivePokChipsIntoView` ne postoji;
     sve trake obrađuje `scrollActiveChipsIntoView`.
+- **`/link` je zasebna statička stranica, ne dio SPA** (stanje 6. 12. 2026.).
+  "Link in bio" landing za promet s Instagrama i TikToka, cilj mu je YouTube
+  kanal. Datoteke: `link/index.html`, `link/o-novcu.png`, `link/icon-192.png`
+  ("Sutra ću") i `api/yt-link.js`. Vanilla JS i inline CSS, **bez Reacta,
+  Babela i `support.js`**; jedini vanjski resursi su Google Fonts (Saira, Nunito
+  Sans, učitani bez blokiranja iscrtavanja) i YouTubeove sličice. `<meta
+  name="robots" content="noindex, follow">`, **nije u `sitemap.xml`**. Putanje
+  slika su apsolutne (`/link/...`). Logotip je zasebna, manja kopija
+  (`link/o-novcu.png`, 24,6 KB) umjesto `assets/logotype-on-light.png` (116 KB):
+  odluka radi učitavanja, jer posjetitelj s Instagrama nema cache portala.
+  - **Rutiranje:** statička datoteka ima prednost pred rewriteom `/(.*)`.
+    Potvrđeno na produkciji za ostale statičke datoteke i lokalno s `vercel dev`
+    (stvarni `vercel.json` + `middleware.js`) za `/link`, `/link/` i
+    `/link/index.html`. `vercel.json` nije mijenjan.
+  - **`middleware.js`:** matcher izuzima `/link` (`link(?:/|$)`, ne pogađa npr.
+    `/linkovi`). Bez toga bi social crawleri za `/link` dobili meta naslovnice,
+    a ne stranicin vlastiti `<head>`. Ruta se NE upisuje u META tablice;
+    `check-meta-sync.js` ne traži statičke datoteke.
+  - **`api/yt-link.js`:** po tri najnovija i najgledanija DUGA videa, prag
+    **180 s** (Shorts od listopada 2024. mogu trajati do 3 min). `search.list`
+    ima vlastitu kvotu od 100 poziva dnevno, a Vercelov CDN cache je regionalan
+    (24 osvježavanja dnevno vrijedi po regiji), pa je uz `s-maxage=3600` i
+    memorija modula: latest 1 h, top 6 h, s tvrdim fallbackom na zadnju poznatu
+    listu (nikad starija lista nije lošija od prazne). Odgovor je uvijek 200,
+    `error: true` samo ako nema ničega. Prazan odgovor se u CDN-u drži samo
+    60 s. U Vercel Logs piše najkraći video koji je prošao filter i najduži koji
+    je izbačen (provjera praga), te "search.list quota exceeded" pri padu kvote.
+  - **Sučelje:** kad API padne ili je lista prazna, sekcija (i njezina linija)
+    nestaje; skeleton ima iste dimenzije kao konačni sadržaj (CLS 0). Svi linkovi
+    na YouTube i portal dobivaju `utm_source=bio`.
 
 ### Sadržaj
 - Kontakt uklonjen iz mobilnog izbornika, radi simetrije s desktopom. Forma
