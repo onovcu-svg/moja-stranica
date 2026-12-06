@@ -1,6 +1,14 @@
 {
   "buildCommand": "node scripts/check-meta-sync.js && node scripts/check-faq-jsonld-sync.js",
   "outputDirectory": ".",
+  "headers": [
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

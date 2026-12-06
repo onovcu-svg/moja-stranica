@@ -598,6 +598,14 @@ Zadnje ažuriranje: 6. 12. 2026.
     `error: true` samo ako nema ničega. Prazan odgovor se u CDN-u drži samo
     60 s. U Vercel Logs piše najkraći video koji je prošao filter i najduži koji
     je izbačen (provjera praga), te "search.list quota exceeded" pri padu kvote.
+  - **Cache za fontove:** `vercel.json` ima zaseban blok `headers` za
+    `/assets/fonts/(.*)`: `Cache-Control: public, max-age=31536000, immutable`
+    (blok je ispred `rewrites`, `rewrites` nije diran). Datoteke nemaju hash u
+    imenu, pa se font koji se mijenja MORA spremiti pod NOVIM imenom (i
+    ažurirati `@font-face`/preload), inače posjetitelji godinu dana drže stari.
+    `vercel dev` ne primjenjuje taj `Cache-Control` na statičke datoteke (ostaje
+    `max-age=0, must-revalidate`, iako druga zaglavlja iz `headers` primjenjuje),
+    pa se ispravnost provjerava tek na produkciji.
   - **Sučelje:** kad API padne ili je lista prazna, sekcija (i njezina linija)
     nestaje; skeleton ima iste dimenzije kao konačni sadržaj (CLS 0). Svi linkovi
     na YouTube i portal dobivaju `utm_source=bio`.
