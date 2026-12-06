@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O novcu na YouTubeu</title>
+<meta name="description" content="Objašnjavam osobne financije na hrvatskom, bez žargona. Najnoviji i najgledaniji videi s kanala O novcu.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="canonical" href="https://onovcu.hr/link">
+<meta property="og:title" content="O novcu na YouTubeu">
+<meta property="og:description" content="Objašnjavam osobne financije na hrvatskom, bez žargona. Najnoviji i najgledaniji videi s kanala O novcu.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:url" content="https://onovcu.hr/link">
+<meta property="og:image" content="https://onovcu.hr/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+<!-- Fontovi se učitavaju bez blokiranja prvog iscrtavanja: stranica se odmah crta
+     sistemskim fontom i prebaci na Saira/Nunito Sans čim stignu (font-display: swap). -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600;800&family=Saira:wght@400;500;600;700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600;800&family=Saira:wght@400;500;600;700&display=swap"></noscript>
+<script>
+// Zahtjev za video liste kreće odmah pri parsiranju <head>-a, ne tek kad se
+// stranica iscrta. Nikad ne baca: svaka greška ili prekoračenje 7 s je null,
+// a null znači "sakrij video sekcije".
+try {
+  window.__yt = Promise.race([
+    fetch('/api/yt-link').then(function (r) { return r.ok ? r.json() : null; }),
+    new Promise(function (res) { setTimeout(function () { res(null); }, 7000); })
+  ]).catch(function () { return null; });
+} catch (e) {
+  window.__yt = Promise.resolve(null);
+}
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #FFFFFF; color: #09090B; font-family: 'Saira', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid #DC2626; outline-offset: 2px; border-radius: 6px; }
+  img { display: block; }
+
+  .wrap { max-width: 420px; margin: 0 auto; padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 22px; }
+  .grp { display: flex; flex-direction: column; gap: 22px; }
+  .line { border: 0; height: 1px; background: #E4E4E7; margin: 0; }
+
+  /* 1. zaglavlje */
+  .head { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .logo { width: 128px; height: auto; aspect-ratio: 420 / 300; }
+  .intro { margin: 0; max-width: 320px; text-align: center; font-size: 13.5px; font-weight: 400; line-height: 1.5; color: #52525B; }
+
+  /* 2. glavni gumb */
+  .cta { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; border-radius: 12px; background: #DC2626; color: #FFFFFF; font-size: 15.5px; font-weight: 600; }
+
+  /* 3. traka Sutra ću: vizualni identitet TOG projekta (Nunito Sans) */
+  .sutra { display: flex; align-items: center; gap: 13px; padding: 14px 16px; border-radius: 12px; background: #142D3E; font-family: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  .sutra-ic { width: 40px; height: 40px; flex: none; border-radius: 9px; background: #FFFFFF; }
+  .sutra-tx { flex: 1; min-width: 0; }
+  .sutra-t { font-size: 17px; font-weight: 800; line-height: 1.2; color: #FFFFFF; }
+  .sutra-s { margin-top: 2px; font-size: 12.5px; font-weight: 600; line-height: 1.3; color: #D4DDE2; text-wrap: balance; }
+  .sutra-ch { flex: none; }
+
+  /* oznaka sekcije */
+  .lbl { font-size: 11px; font-weight: 700; letter-spacing: .09em; color: #71717A; }
+  .sec { display: flex; flex-direction: column; gap: 12px; }
+  .list { display: flex; flex-direction: column; gap: 14px; }
+
+  /* sličice: uvijek 16:9, cover, nikad kvadrat ni rastegnuto */
+  .th { position: relative; overflow: hidden; background: #F4F4F5; aspect-ratio: 16 / 9; }
+  .th img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
+  .th.big { width: 100%; border-radius: 12px; }
+  .th.sm { width: 128px; height: 72px; flex: none; border-radius: 9px; }
+
+  /* 4.1 veliki video: blok teksta ima FIKSNU visinu (2 retka naslova + 4px + redak pregleda =
+     63,1px), pa skeleton i konačni sadržaj zauzimaju isti prostor. Kraći naslov ostavlja
+     prazninu ISPOD retka s pregledima, ne između naslova i pregleda. */
+  .vbig { display: block; }
+  .vbig .tx { margin-top: 10px; height: 63.1px; overflow: hidden; }
+  .vbig .vt { max-height: 2.6em; font-size: 16px; font-weight: 600; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .vbig .vm { margin-top: 4px; height: 1.4em; font-size: 12.5px; line-height: 1.4; color: #71717A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 4.2/4.3 i 6: kompaktni redak, visina fiksna 72px */
+  .vrow { display: flex; gap: 12px; height: 72px; }
+  .rt { flex: 1; min-width: 0; overflow: hidden; }
+  .vrow .vt { font-size: 14px; font-weight: 500; line-height: 1.3; max-height: 3.9em; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .vrow .vm { margin-top: 3px; font-size: 12px; line-height: 1.2; color: #71717A; }
+  .vrow .vm.red { font-weight: 500; color: #DC2626; }
+
+  /* skeleton: ista geometrija kao konačni sadržaj */
+  .sk { background: #F4F4F5; }
+  .bar { display: block; height: .72em; margin: .29em 0; border-radius: 4px; background: #F4F4F5; }
+  .pulse .sk, .pulse .bar { animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { .pulse .sk, .pulse .bar { animation: none; } }
+
+  /* 8. kartice portala */
+  .cards { display: flex; flex-direction: column; gap: 10px; }
+  .card { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px; border: 1px solid #E4E4E7; border-radius: 12px; }
+  .card svg { width: 20px; height: 20px; flex: none; color: #DC2626; }
+  .card-t { font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .card-s { margin-top: 1px; font-size: 12.5px; font-weight: 400; line-height: 1.35; color: #71717A; }
+
+  /* 9. podnožje */
+  .foot { text-align: center; font-size: 12.5px; color: #71717A; }
+  .foot a { display: inline-block; padding: 6px 2px; }
+  .foot i { font-style: normal; color: #D4D4D8; margin: 0 6px; }
+</style>
+<noscript><style>#latestGrp, #topGrp { display: none; }</style></noscript>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="head">
+    <img class="logo" src="/link/o-novcu.png" width="128" height="91" alt="O novcu">
+    <p class="intro">Objašnjavam osobne financije na hrvatskom, bez žargona. Cilj mi je pomoći ti izbjeći greške koje te mogu skupo koštati.</p>
+  </header>
+
+  <a class="cta" href="https://www.youtube.com/@onovcu?sub_confirmation=1&amp;utm_source=bio">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.04-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14z"/></svg>
+    Pretplati se na YouTube
+  </a>
+
+  <a class="sutra" href="https://sutracu.hr">
+    <img class="sutra-ic" src="/link/icon-192.png" width="40" height="40" alt="">
+    <div class="sutra-tx">
+      <div class="sutra-t">Sutra ću…</div>
+      <div class="sutra-s">Šest koraka o tvom drugom mirovinskom stupu</div>
+    </div>
+    <svg class="sutra-ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F1D96D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </a>
+
+  <!-- 4 + 5: najnovije (skeleton dok ne stigne /api/yt-link) -->
+  <div class="grp pulse" id="latestGrp">
+    <section class="sec">
+      <div class="lbl">NAJNOVIJE NA YOUTUBE</div>
+      <div class="list" id="latestList">
+        <div class="vbig">
+          <div class="th big sk"></div>
+          <div class="tx">
+            <div class="vt"><span class="bar" style="width:92%"></span><span class="bar" style="width:58%"></span></div>
+            <div class="vm"><span class="bar" style="width:46%"></span></div>
+          </div>
+        </div>
+        <div class="vrow"><div class="th sm sk"></div><div class="rt"><div class="vt"><span class="bar" style="width:94%"></span><span class="bar" style="width:70%"></span></div><div class="vm"><span class="bar" style="width:40%"></span></div></div></div>
+        <div class="vrow"><div class="th sm sk"></div><div class="rt"><div class="vt"><span class="bar" style="width:88%"></span><span class="bar" style="width:62%"></span></div><div class="vm"><span class="bar" style="width:40%"></span></div></div></div>
+      </div>
+    </section>
+    <hr class="line">
+  </div>
+
+  <!-- 6 + 7: najgledanije -->
+  <div class="grp pulse" id="topGrp">
+    <section class="sec">
+      <div class="lbl">NAJGLEDANIJE NA YOUTUBE</div>
+      <div class="list" id="topList">
+        <div class="vrow"><div class="th sm sk"></div><div class="rt"><div class="vt"><span class="bar" style="width:90%"></span><span class="bar" style="width:66%"></span></div><div class="vm"><span class="bar" style="width:40%"></span></div></div></div>
+        <div class="vrow"><div class="th sm sk"></div><div class="rt"><div class="vt"><span class="bar" style="width:96%"></span><span class="bar" style="width:52%"></span></div><div class="vm"><span class="bar" style="width:40%"></span></div></div></div>
+        <div class="vrow"><div class="th sm sk"></div><div class="rt"><div class="vt"><span class="bar" style="width:84%"></span><span class="bar" style="width:72%"></span></div><div class="vm"><span class="bar" style="width:40%"></span></div></div></div>
+      </div>
+    </section>
+    <hr class="line">
+  </div>
+
+  <!-- 8: na portalu -->
+  <section class="sec">
+    <div class="lbl">NA PORTALU</div>
+    <div class="cards">
+      <a class="card" href="/?utm_source=bio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <div><div class="card-t">onovcu.hr</div><div class="card-s">Naslovnica portala</div></div>
+      </a>
+      <a class="card" href="/kalkulatori/hub?utm_source=bio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="4" rx=".6"/><path d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01" stroke-width="2.4"/></svg>
+        <div><div class="card-t">Kalkulatori</div><div class="card-s">Plaća, krediti, ulaganje, inflacija</div></div>
+      </a>
+      <a class="card" href="/projekti?utm_source=bio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 5.5-5.5 4 4L21 7"/><path d="M15 7h6v6"/></svg>
+        <div><div class="card-t">Moje ulaganje uživo</div><div class="card-s">Četiri portfelja, otvorene brojke od 2024.</div></div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <a href="/edukacija?utm_source=bio">Edukacije za tvrtke</a><i>·</i><a href="/kontakt?utm_source=bio">Kontakt</a>
+  </footer>
+
+</main>
+<script>
+(function () {
+  var UTM = 'utm_source=bio';
+  var ID_RE = /^[A-Za-z0-9_-]{11}$/;
+
+  // Svi linkovi na YouTube i portal dobivaju utm_source=bio (& ako URL već ima upitnik).
+  function utm(u) { return u + (u.indexOf('?') > -1 ? '&' : '?') + UTM; }
+
+  // Hrvatska deklinacija: 1 (21, 101...) / 2-4 (22-24...) / ostalo, uz izuzetak 11-14.
+  function oblik(n, jedan, nekoliko, mnogo) {
+    var m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return jedan;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return nekoliko;
+    return mnogo;
+  }
+
+  // < 1.000 točan broj | < 1.000.000 "18 tis." | >= 1.000.000 "1,2 mil." (decimalni zarez)
+  function pregledi(n) {
+    n = Math.floor(n);
+    if (n < 1000) return n + ' ' + oblik(n, 'pregled', 'pregleda', 'pregleda');
+    if (n < 1000000) {
+      var k = Math.round(n / 1000);
+      if (k < 1000) return k + ' tis. pregleda';
+    }
+    return (Math.round(n / 100000) / 10).toFixed(1).replace('.', ',') + ' mil. pregleda';
+  }
+
+  function prije(iso) {
+    var t = Date.parse(iso);
+    if (isNaN(t)) return '';
+    var d = Math.floor((Date.now() - t) / 86400000);
+    if (d < 0) return '';
+    if (d < 1) return 'danas';
+    if (d === 1) return 'jučer';
+    if (d < 7) return 'prije ' + d + ' ' + oblik(d, 'dan', 'dana', 'dana');
+    if (d < 30) {
+      var w = Math.floor(d / 7);
+      return w === 1 ? 'prije tjedan dana' : 'prije ' + w + ' ' + oblik(w, 'tjedan', 'tjedna', 'tjedana');
+    }
+    if (d < 365) {
+      var mj = Math.max(1, Math.floor(d / 30.44));
+      return mj === 1 ? 'prije mjesec dana' : 'prije ' + mj + ' ' + oblik(mj, 'mjesec', 'mjeseca', 'mjeseci');
+    }
+    var g = Math.floor(d / 365);
+    return g === 1 ? 'prije godinu dana' : 'prije ' + g + ' ' + oblik(g, 'godinu', 'godine', 'godina');
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function slika(id, mala, prva) {
+    var wrap = el('div', 'th ' + (mala ? 'sm' : 'big'));
+    var img = new Image();
+    img.src = 'https://i.ytimg.com/vi/' + id + '/' + (mala ? 'mqdefault' : 'hqdefault') + '.jpg';
+    img.alt = '';
+    img.decoding = 'async';
+    // prirodne dimenzije izvora; stvarnu veličinu određuje CSS (16:9, cover)
+    if (mala) { img.width = 320; img.height = 180; } else { img.width = 480; img.height = 360; }
+    if (prva) img.setAttribute('fetchpriority', 'high'); else img.loading = 'lazy';
+    wrap.appendChild(img);
+    return wrap;
+  }
+
+  function link(v) {
+    var a = el('a');
+    a.href = utm('https://www.youtube.com/watch?v=' + v.id);
+    return a;
+  }
+
+  function veliki(v) {
+    var a = link(v);
+    a.className = 'vbig';
+    a.appendChild(slika(v.id, false, true));
+    var tx = el('div', 'tx');
+    tx.appendChild(el('div', 'vt', v.title));
+    var ago = prije(v.publishedAt);
+    tx.appendChild(el('div', 'vm', pregledi(v.views) + (ago ? ' · ' + ago : '')));
+    a.appendChild(tx);
+    return a;
+  }
+
+  function redak(v, crveno) {
+    var a = link(v);
+    a.className = 'vrow';
+    a.appendChild(slika(v.id, true, false));
+    var t = el('div', 'rt');
+    t.appendChild(el('div', 'vt', v.title));
+    t.appendChild(el('div', 'vm' + (crveno ? ' red' : ''), pregledi(v.views)));
+    a.appendChild(t);
+    return a;
+  }
+
+  // Samo ispravni zapisi: nikad "undefined" ni prazan okvir.
+  function ispravni(lista) {
+    if (!Array.isArray(lista)) return [];
+    return lista.filter(function (v) {
+      return v && typeof v.id === 'string' && ID_RE.test(v.id) && typeof v.title === 'string' && v.title.trim() &&
+        typeof v.views === 'number' && isFinite(v.views) && v.views >= 0;
+    });
+  }
+
+  function popuni(grpId, listId, lista, crveno, prviVeliki) {
+    var grp = document.getElementById(grpId), list = document.getElementById(listId);
+    if (!lista.length) { grp.hidden = true; return; }
+    list.textContent = '';
+    lista.forEach(function (v, i) { list.appendChild(prviVeliki && i === 0 ? veliki(v) : redak(v, crveno)); });
+    grp.classList.remove('pulse');
+  }
+
+  function sakrij() {
+    document.getElementById('latestGrp').hidden = true;
+    document.getElementById('topGrp').hidden = true;
+  }
+
+  window.__yt.then(function (d) {
+    if (!d || d.error) return sakrij();
+    popuni('latestGrp', 'latestList', ispravni(d.latest).slice(0, 3), false, true);
+    popuni('topGrp', 'topList', ispravni(d.top).slice(0, 3), true, false);
+  }).catch(sakrij);
+})();
+</script>
+</body>
+</html>
