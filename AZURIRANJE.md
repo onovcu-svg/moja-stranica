@@ -59,6 +59,10 @@ priopćenja (list T1).
 > Mjesta: `FAQ` niz (naslovnica i `/cesta-pitanja`), `CALC_META.inflacija.faq`.
 > Nakon izmjene pokreni `gen-faq-jsonld.js`, jer isti tekst ide i u JSON-LD.
 
+> **Ručno unesena kartica "Mjesečna promjena cijena"** (`val: '+0,7 %'` i
+> `sub: 'CPI · listopad / rujan 2026.'` u `POK_KAT.inflacija.stat`) nije
+> token i ne mijenja se sama. Ažurira se uz svaku novu stopu, i broj i razdoblje.
+
 > **Jednom godišnje provjeri i prošlogodišnju stopu** protiv konačne objave.
 > CPI za 2025. bio je upisan kao 3,6 %, a DZS objavljuje 3,7 % — greška je
 > stajala mjesecima i ulazila u kumulativnu inflaciju.
@@ -69,6 +73,23 @@ priopćenja (list T1).
 
 **Izračunato iz toga:** `{KOSARICA_100}`, kumulativna inflacija za 5 i 10 godina.
 
+> **OTVORENO — 15.12.2026.: inflacija studeni 2026. iz KONAČNIH podataka.**
+> Prva procjena (DZS CIJ-2026-1-2/11, 1.12.2026., https://podaci.dzs.hr/2026/hr/120939)
+> daje godišnju 4,0 % i mjesečnu −0,3 %, ali NEMA tablicu s 13 skupina, pa
+> NIJE upisana (košarica bi ostala na listopadu, a izvor bi pisao „zadnji
+> podatak: studeni 2026."). Kad DZS objavi konačne podatke (15.12.), u JEDNOM
+> koherentnom commitu promijeni SVA mjesta:
+> 1. `TRZISTE.inflacija` (`val`, `prev` = 4,9, `datum` 'studeni 2026.')
+> 2. `ZADNJE_RAZDOBLJE` i `CPI[2026]`
+> 3. `KOSARICA`, svih 13 skupina (`w` i `r`) iz priloga T1
+> 4. kartica „Mjesečna promjena cijena" (broj i `sub` 'studeni / listopad 2026.')
+> 5. `FAQ` niz (naslovnica i `/cesta-pitanja`): stopa i izvedenice (10.000 €
+>    kroz 10 godina, realni prinos)
+> 6. `CALC_META.inflacija.faq`: „realni prinos oko −x %" i „1,0xx^10"
+> 7. JSON-LD (`node scripts/gen-faq-jsonld.js`), zatim `check-faq-jsonld-sync.js`
+> 8. provjeri `{KOSARICA_100}`, kumulativnu inflaciju 5/10 godina i da isti broj
+>    decimala (jedna) stoji svugdje.
+> Format ostaje jedna decimala ("4,0 %", kako DZS objavljuje).
 ---
 
 ## 2. Plaće
@@ -96,13 +117,22 @@ Prosječna neto, prosječna bruto, medijalna neto, medijalna bruto.
 > Plaće kasne ~2 mjeseca, više od inflacije. `ZADNJE_PLACE` je zato obično
 > mjesec stariji od `ZADNJE_RAZDOBLJE`. Nije greška.
 
+> **Ručna kartica "Prosječna bruto plaća" drži LITERAL** (`val: '2.177,00 €'`,
+> `sub: 'Bruto 1, mjesečno'`, u `POK_KAT.place.stat`), ne token. Mijenja
+> se ZAJEDNO s `PLACE_GOD`, inače kartica ostaje na starom mjesecu uz novo razdoblje.
+
+> **`TRZISTE.placaProsjek.prev` = vrijednost PRETHODNOG mjeseca**, ne ona koja
+> je tamo već stajala. Ticker i strelice računaju `val − prev` (nula =
+> "bez promjene"). Pri novom mjesecu `prev` postaje stara `val`.
+
 > **Bruto nikad ne izvodi iz neta.** Stvarni omjer varira 0,696–0,736 kroz
 > godine, jer su se doprinosi i porezi mijenjali. Portal je nekad imao
 > konstantu 0,7123 — cijeli stupac bio je izmišljen.
 
 ### Što se mijenja
-`TRZISTE` stavka `placaProsjek` · `PLACE_GOD` (zadnji redak svaki mjesec) ·
-`ZADNJE_PLACE` · `PLACE_GOD_NEPUNA` (jednom godišnje)
+`TRZISTE` stavka `placaProsjek` (`val`, `prev`, `datum`) · `PLACE_GOD` (zadnji
+redak svaki mjesec) · `ZADNJE_PLACE` · kartica „Prosječna bruto plaća" (literal) ·
+`PLACE_GOD_NEPUNA` (jednom godišnje)
 
 `PLACE_PUNE` se **ne dira** — sam se preračuna.
 
@@ -272,13 +302,21 @@ objekata.
 > Kvartalni rast i aktivnost tržišta dolaze iz **istog priopćenja** —
 > ažuriraju se zajedno.
 
+> **Provjeri je li razdoblje PRIVREMENO.** DZS to navodi u priopćenju (Q2 2026.
+> bio je privremen). Dok je privremeno, `HPI_PRIVREMEN = true` i uz izvor se
+> prikazuje napomena. Pri svakom novom priopćenju postavi vrijednost prema
+> tom priopćenju.
+
 ### Što se mijenja
-`TRZISTE` stavka `hpi` · `ZADNJE_HPI` · kartica kvartalnog rasta · kartica
+`TRZISTE` stavka `hpi` (`val`, `prev`, `datum`) · `ZADNJE_HPI` · `HPI_GOD`
+zadnji redak (ukupni indeks tromjesečja, baza 2025 = 100) · komentar uz
+`HPI_GOD_NEPUNA` · `HPI_PRIVREMEN` · kartica kvartalnog rasta · kartica
 „Aktivnost tržišta" (dvije stope, hardkodirane) · **FAQ tekst** ako sadrži
 brojke
 
-`HPI_GOD` se mijenja **samo kad DZS objavi punu godinu**, ne pri tromjesečnim
-objavama.
+Zadnji redak `HPI_GOD` prepisuje se svako tromjesečje, ali se NE prikazuje i
+ne ulazi u izračune (`HPI_PUNE`). `HPI_GOD_NEPUNA` se postavlja na `null` tek
+kad DZS objavi **punu godinu**.
 
 ---
 

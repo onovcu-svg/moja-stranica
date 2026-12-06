@@ -114,8 +114,9 @@ objavljene do 22. 11. 2026.)
 
 - Izvor: DZS, priopćenja "Prosječne mjesečne neto i bruto plaće"
 - Pregled: https://podaci.dzs.hr/hr/podaci/trziste-rada/
-- Zadnje korišteno: kolovoz 2026. — RAD-2026-1-1/8, https://podaci.dzs.hr/2026/hr/121041
-  (prethodno srpanj 2026. — https://podaci.dzs.hr/2026/hr/121009)
+- Zadnje korišteno: rujan 2026. — RAD-2026-1-1/9, https://podaci.dzs.hr/2026/hr/120955
+  (prethodno kolovoz 2026. — RAD-2026-1-1/8, https://podaci.dzs.hr/2026/hr/121041;
+  srpanj 2026. — https://podaci.dzs.hr/2026/hr/121009)
 - Ritam: mjesečno, s ~2 mjeseca zaostatka (zato ZADNJE_PLACE kasni za CPI-om)
 - Provjereno 18.8.2026: neto 1.552 €, bruto 2.178 €, medijalna neto 1.324 € — poklapa se.
 - Provjereno 21.8.2026: neto 1.555 €, bruto 2.184 €, medijalna neto 1.345 €,
@@ -144,6 +145,15 @@ objavljene do 22. 11. 2026.)
   zadnje objavljeno je RAD-2026-1-1/8 (kolovoz 2026., 21.10.2026.). Portal ostaje
   na kolovozu: `ZADNJE_PLACE`, `TRZISTE.placaProsjek` i `PLACE_GOD` nisu
   mijenjani.
+- Provjereno 7.12.2026 (izvorni HTML priopćenja RAD-2026-1-1/9 od 23.11.2026.,
+  https://podaci.dzs.hr/2026/hr/120955, ne medijski prepis): rujan 2026. neto
+  **1.543 €**, bruto **2.177 €**, medijalna neto **1.346 €**, medijalna bruto
+  **1.859 €** (peta brojka je u priopćenju, nije izvedena računom). Prosječna
+  neto je nominalno ista kao u kolovozu, pa je `TRZISTE.placaProsjek.prev`
+  postavljen na 1543 (ticker "bez promjene"). `PLACE_GOD` zadnji redak PREPISAN
+  na `[2026, 1543, 1346, 2177, 1859]`; ručna kartica "Prosječna bruto plaća"
+  (literal, ne token) usklađena na 2.177,00 €. `PLACE_PUNE` i dalje izuzima
+  2026. (rast 2010.-2025. nepromijenjen). `STUP1` (HZMO) NIJE dirano.
 - Minimalna bruto plaća: Uredba Vlade RH, NN 132/2025 → 1.050,00 € za 2026.
   https://mrosp.gov.hr/vijesti/minimalna-placa-za-2026-godinu-1-050-eura-bruto/13826
   Mijenja se jednom godišnje, uredbom u listopadu za sljedeću godinu.
@@ -411,8 +421,10 @@ objavljene do 22. 11. 2026.)
 
 - Izvor: DZS, priopćenja "Indeksi cijena stambenih objekata"
 - Pregled: https://podaci.dzs.hr/hr/podaci/cijene/indeksi-cijena-stambenih-objekata/
-- Zadnje objavljeno: I. tromjesečje 2026. — https://podaci.dzs.hr/2026/hr/121605
-- Tablice: https://podaci.dzs.hr/media/4i3ntich/cij-2026-2-1_1_tablice-hr.xlsx
+- Zadnje objavljeno: II. tromjesečje 2026. (**privremeni podaci**) — CIJ-2026-2-1/2,
+  https://podaci.dzs.hr/2026/hr/121053 (prethodno I. tromjesečje 2026. —
+  https://podaci.dzs.hr/2026/hr/121605)
+- Tablice (Q1): https://podaci.dzs.hr/media/4i3ntich/cij-2026-2-1_1_tablice-hr.xlsx
 - Cijeli niz (PC-Axis): https://web.dzs.hr/PX-Web.asp?url=%22Hrv/Archive/stat_databases.htm%22
 - Alternativni izvori istog podatka (oba obična preuzimanja, bez PC-Axisa):
   - HNB, **Tablica J3 "Indeksi cijena stambenih objekata"**:
@@ -474,6 +486,19 @@ objavljene do 22. 11. 2026.)
   tromjesečje.
 - Napomena: DZS od Q1 2026. objavljuje i stope promjene broja i vrijednosti
   prodanih objekata. Q1 2026: broj −42,2 %, vrijednost −35,4 % godišnje.
+- Provjereno 7.12.2026 (priopćenje CIJ-2026-2-1/2 od 1.10.2026.,
+  https://podaci.dzs.hr/2026/hr/121053): II. tromjesečje 2026. godišnji rast
+  **12,7 %**, kvartalni **2,7 %**, ukupni indeks (2025. = 100) **111,24**; broj
+  prodanih objekata **−33,3 %**, vrijednost **−24,5 %** (godišnje). `TRZISTE.hpi`:
+  `val` 12,7, `prev` 14,3. `HPI_GOD` zadnji redak PREPISAN na `[2026, 111.24]`
+  (nigdje se ne prikazuje, `HPI_PUNE` ga izuzima). Ručne kartice "Kvartalni rast
+  cijena" i "Aktivnost tržišta" ažurirane iz istog priopćenja.
+- **DZS je Q2 2026. označio PRIVREMENIM podacima** (promijenjene okolnosti u
+  dostavi administrativnog izvora). Na portalu se to prikazuje napomenom uz izvor
+  (kartica Nekretnine i kartica Aktivnost tržišta), vezano na konstantu
+  `HPI_PRIVREMEN` u index.html. Pri sljedećem priopćenju (8.1.2027., Q3)
+  provjeriti jesu li podaci Q2 konačni i je li Q3 označen privremenim; po potrebi
+  `HPI_PRIVREMEN` postaviti na `false`. Moguća revizija Q2 brojki.
 
 ## Nekretnine — aktivnost tržišta
 
