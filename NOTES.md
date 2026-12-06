@@ -570,8 +570,13 @@ Zadnje ažuriranje: 6. 12. 2026.
   "Link in bio" landing za promet s Instagrama i TikToka, cilj mu je YouTube
   kanal. Datoteke: `link/index.html`, `link/o-novcu.png`, `link/icon-192.png`
   ("Sutra ću") i `api/yt-link.js`. Vanilla JS i inline CSS, **bez Reacta,
-  Babela i `support.js`**; jedini vanjski resursi su Google Fonts (Saira, Nunito
-  Sans, učitani bez blokiranja iscrtavanja) i YouTubeove sličice. `<meta
+  Babela i `support.js`**; jedini vanjski resurs su YouTubeove sličice
+  (`i.ytimg.com`). Fontovi su self-hostani iz `assets/fonts/`: Saira (ista
+  datoteka kao na portalu) i Nunito Sans (`nunito-sans-latin.woff2`,
+  `nunito-sans-latin-ext.woff2`, varijabilni wght, Google Fonts v19, preuzeto
+  6. 12. 2026. s `fonts.gstatic.com/s/nunitosans/v19/…`; koristi ga samo traka
+  Sutra ću, težine 600 i 800; nije subsetiran jer fonttools nije instaliran).
+  Preload za `saira-latin` i `saira-latin-ext`. `<meta
   name="robots" content="noindex, follow">`, **nije u `sitemap.xml`**. Putanje
   slika su apsolutne (`/link/...`). Logotip je zasebna, manja kopija
   (`link/o-novcu.png`, 24,6 KB) umjesto `assets/logotype-on-light.png` (116 KB):
