@@ -23,10 +23,16 @@
 // postupak ako skripta LAŽNO blokira deploy (Instant Rollback prvo).
 
 export const config = {
-  // Preskace api/*, assets/* i sve putanje s ekstenzijom (favicon, robots.txt,
-  // sitemap.xml, support.js, slike...) — middleware nema smisla na statickoj
-  // imovini, samo na "cistim" SPA rutama koje inace sve servira index.html.
-  matcher: '/((?!api/|assets/|.*\\..*).*)',
+  // Preskace api/*, assets/*, /link (i /link/...) i sve putanje s ekstenzijom
+  // (favicon, robots.txt, sitemap.xml, support.js, slike...) — middleware nema
+  // smisla na statickoj imovini, samo na "cistim" SPA rutama koje inace sve
+  // servira index.html.
+  // /link je zasebna staticka stranica (link/index.html, "link in bio" za
+  // Instagram/TikTok) s vlastitim <head>-om (og: tagovi, noindex). Bez ovog
+  // izuzeca bi crawleri (WhatsApp, Telegram...) za /link dobili minimalni HTML s
+  // metom NASLOVNICE (getMetaZaPutanju pada na META_STATIC.home). 'link(?:/|$)'
+  // pogada samo /link i /link/..., ne npr. /linkovi.
+  matcher: '/((?!api/|assets/|link(?:/|$)|.*\\..*).*)',
 };
 
 // Koristi se SAMO za skidanje sufiksa u <h1> minimalnog HTML-a ispod, ne za
