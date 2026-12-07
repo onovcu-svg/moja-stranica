@@ -440,16 +440,19 @@ Zadnje ažuriranje: 7. 12. 2026.
     putanje slika. Usporedba PDF-a prije/poslije (Chromium, kreditni
     kalkulator): stranica 2 identična; vodeni žig ≤6/255 samo na rubu glifa,
     logo u zaglavlju ≤47/255 samo na rubovima. Prihvaćeno.
-  - **OTVORENO — ovisnost o WebP-u u ispisu:** PDF s WebP-om provjeren je samo
-    u Chromiumu. Safari na iPhoneu treba provjeriti (generirati PDF kreditnog
-    kalkulatora, vodeni žig mora biti vidljiv). Ako žig nije vidljiv, vraća se
-    SAMO ta jedna datoteka u PNG (860 px, smanjen iz originala
-    `logotype-on-light.png` od 1370 px) i putanja na retku s `logotype-on-light-860.webp` u `index.html`.
-  - **Stari PNG-ovi (`mark-on-*.png`, `logotype-on-*.png`,
-    `intercapital-logo.png`) još su u `assets/`, namjerno.** Ne brisati dok
-    korisnik ne potvrdi PDF na iPhoneu; brisanje ide u zaseban commit. Original
-    `logotype-on-light.png` (1370 px) je izvor za eventualni povratak žiga u PNG
-    (inače iz git povijesti).
+  - **WebP vodeni žig potvrđen na iPhoneu u Safariju (7. 12. 2026.)** — PDF
+    se ispisuje s vidljivim žigom, ovisnost o WebP-u u ispisu je zatvorena
+    (Chromium i Safari iOS provjereni). Ako se ikad ponovi problem u nekom
+    drugom pregledniku, vraća se SAMO ta jedna datoteka u PNG (860 px, smanjen
+    iz originala od 1370 px) i putanja na retku s `logotype-on-light-860.webp`
+    u `index.html`.
+  - **Stari PNG-ovi uklonjeni iz `assets/` (7. 12. 2026.)**: `mark-on-light`,
+    `mark-on-dark`, `logotype-on-light`, `logotype-on-dark`,
+    `intercapital-logo` (`.png`). Prije brisanja provjereno da ih ništa u repou
+    ne referencira. Dostupni su u git povijesti do commita `f518dca` (npr.
+    `git show f518dca:assets/logotype-on-light.png`), a `logotype-on-light.png`
+    od 1370 px je izvor za eventualni PNG žig. U `assets/` ostaju samo
+    favicon/touch ikone i `og-image.jpg`.
   - **Svijetla i tamna varijanta učitavaju se obje** jer `<sc-if>` sakriva
     granu tek nakon hidracije (~7 KB viška); poznato, namjerno ostavljeno
     (POZNATE-GRESKE.md). Datoteka vodenog žiga isto se dohvaća pri startu
@@ -634,8 +637,8 @@ Zadnje ažuriranje: 7. 12. 2026.
   Preload za `saira-latin` i `saira-latin-ext`. `<meta
   name="robots" content="noindex, follow">`, **nije u `sitemap.xml`**. Putanje
   slika su apsolutne (`/link/...`). Logotip je zasebna, manja kopija
-  (`link/o-novcu.png`, 24,6 KB) umjesto `assets/logotype-on-light.png` (116 KB; od 7. 12. 2026. portal koristi
-  `logotype-on-light.webp`, 9,8 KB):
+  (`link/o-novcu.png`, 24,6 KB) umjesto `assets/logotype-on-light.png` (116 KB; od 7. 12. 2026. ta je datoteka
+  obrisana, portal koristi `logotype-on-light.webp`, 9,8 KB):
   odluka radi učitavanja, jer posjetitelj s Instagrama nema cache portala.
   - **Rutiranje:** statička datoteka ima prednost pred rewriteom `/(.*)`.
     Potvrđeno na produkciji za ostale statičke datoteke i lokalno s `vercel dev`
