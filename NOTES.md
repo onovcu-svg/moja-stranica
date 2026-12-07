@@ -399,6 +399,17 @@ Zadnje ažuriranje: 7. 12. 2026.
   2021/914). Ne pisati DPF u politici privatnosti — jedan sekundarni izvor to
   tvrdi, ali je u suprotnosti s njihovim pravnim dokumentom. Resend je
   drugačiji slučaj: tamo DPF stoji.
+- **`"trailingSlash": false` u `vercel.json` je namjerno (7. 12. 2026.).**
+  Svaki URL s kosom crtom (`/blog/`, `/edukacija/`, `/kalkulatori/hub/`,
+  `/link/`, ...) dobiva 308 na oblik bez nje, uz SAČUVAN query
+  (`/blog/?utm_source=bio` → `/blog?utm_source=bio`). Prije su `/blog` i `/blog/`
+  oba bila 200 s istim sadržajem (dupli URL-ovi; middleware bi crawlerima stavio
+  canonical s kosom crtom). Provjereno na Preview deployu, ne lokalno: `vercel
+  dev` pri tom redirectu GUBI query, produkcijski Vercel ga čuva — zato se ovo
+  ne smije testirati samo lokalno. Posljedice: `/link` ovisi o `?utm_source=bio`,
+  pa pri svakoj promjeni routinga ponovo provjeriti query. Ovo je i preduvjet za
+  budući popis ruta/pravu 404 (stavka 1 u POZNATE-GRESKE): bez 308 bi svi oblici
+  s kosom crtom padali na 404.
 - **Atribut s `{{ }}` koji ima mrežnu posljedicu MORA imati `sc-camel-`
   prefiks (`sc-camel-src="{{ … }}"`).** Cijeli predložak je u sirovom HTML-u i
   preglednik ga parsira prije nego `support.js` hidrira stranicu. Običan

@@ -1,6 +1,7 @@
 {
   "buildCommand": "node scripts/check-meta-sync.js && node scripts/check-faq-jsonld-sync.js",
   "outputDirectory": ".",
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/assets/fonts/(.*)",
