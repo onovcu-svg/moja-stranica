@@ -218,6 +218,15 @@ u istoj datoteci. Ne vjerovati dok se ne izmjeri: broj grešaka u konzoli prije 
 poslije, te da se svi grafovi i kućice i dalje iscrtavaju (pogotovo hover i
 `transform` na kolačima).
 
+**Svijetla i tamna varijanta slike učitavaju se obje** (`mark-on-*`,
+`logotype-on-*`). `<sc-if>` sakriva granu tek nakon hidracije, a browser dohvaća
+`<img>` iz sirovog HTML-a prije nje. Nakon smanjivanja slika (7. 12. 2026.)
+višak je oko 7 KB po učitavanju. *Poznato, namjerno ostavljeno kako jest* —
+popravak bi tražio promjenu mehanizma prikaza tema i ne isplati se za tu težinu.
+Isto vrijedi za vodeni žig PDF-a: njegova se datoteka
+(`logotype-on-light-860.webp`, ~34 KB) dohvaća pri startu jer je `<img>` u
+sirovom predlošku, iako se prikazuje tek pri izvozu PDF-a.
+
 **`TRZISTE` je hardkodiran**, `marketApiUrl` nikad spojen.
 
 **`tz()` i ticker čitaju dva različita izvora.** Latentno — aktivira se tek ako

@@ -427,6 +427,33 @@ Zadnje ažuriranje: 7. 12. 2026.
   POZNATE-GRESKE.md). Provjera da nema novih: `grep -nE '<img[^>]*[^-]src="[^"]*\{\{' index.html`
   (mora vratiti 0), te u pregledniku `performance.getEntriesByType('resource')`
   filtrirano na `{{`.
+- **Slike portala su smanjene i prebačene u WebP (7. 12. 2026.).** Ukupno
+  602 901 B → 79 966 B (−87 %). Nove datoteke, isti obrazac imena:
+  `mark-on-light/dark.webp` (96 px), `logotype-on-light/dark.webp` (273 px),
+  `intercapital-logo.webp` (480 px), `logotype-on-light-860.webp` (860 px, samo
+  vodeni žig PDF-a). Sve su **lossless** WebP (veličina je dovoljno mala, a
+  logotipi imaju oštre rubove), pa su pikseli identični smanjenom PNG-u.
+  Dimenzije su 2–4× veće od prikazanih (retina).
+  - **Vodeni žig PDF-a koristi zasebnu kopiju od 860 px** (prikaz 430 px,
+    opacity .055, rotate −24°, 6 ponavljanja); zaglavlje PDF-a (visina 42 px)
+    koristi običan `logotype-on-light.webp`. `@media print` nije mijenjan, samo
+    putanje slika. Usporedba PDF-a prije/poslije (Chromium, kreditni
+    kalkulator): stranica 2 identična; vodeni žig ≤6/255 samo na rubu glifa,
+    logo u zaglavlju ≤47/255 samo na rubovima. Prihvaćeno.
+  - **OTVORENO — ovisnost o WebP-u u ispisu:** PDF s WebP-om provjeren je samo
+    u Chromiumu. Safari na iPhoneu treba provjeriti (generirati PDF kreditnog
+    kalkulatora, vodeni žig mora biti vidljiv). Ako žig nije vidljiv, vraća se
+    SAMO ta jedna datoteka u PNG (860 px, smanjen iz originala
+    `logotype-on-light.png` od 1370 px) i putanja na retku s `logotype-on-light-860.webp` u `index.html`.
+  - **Stari PNG-ovi (`mark-on-*.png`, `logotype-on-*.png`,
+    `intercapital-logo.png`) još su u `assets/`, namjerno.** Ne brisati dok
+    korisnik ne potvrdi PDF na iPhoneu; brisanje ide u zaseban commit. Original
+    `logotype-on-light.png` (1370 px) je izvor za eventualni povratak žiga u PNG
+    (inače iz git povijesti).
+  - **Svijetla i tamna varijanta učitavaju se obje** jer `<sc-if>` sakriva
+    granu tek nakon hidracije (~7 KB viška); poznato, namjerno ostavljeno
+    (POZNATE-GRESKE.md). Datoteka vodenog žiga isto se dohvaća pri startu
+    stranice jer je `<img>` u sirovom predlošku.
 - **`aria-label` ne traži `sc-camel-` prefiks** — `support.js` ga propušta
   nepromijenjeno za obične DOM elemente (432-440). Prefiks postoji samo za
   pravu camelCase sintaksu bez crtice. Svih 76 polja obrasca ima `aria-label`
@@ -607,7 +634,8 @@ Zadnje ažuriranje: 7. 12. 2026.
   Preload za `saira-latin` i `saira-latin-ext`. `<meta
   name="robots" content="noindex, follow">`, **nije u `sitemap.xml`**. Putanje
   slika su apsolutne (`/link/...`). Logotip je zasebna, manja kopija
-  (`link/o-novcu.png`, 24,6 KB) umjesto `assets/logotype-on-light.png` (116 KB):
+  (`link/o-novcu.png`, 24,6 KB) umjesto `assets/logotype-on-light.png` (116 KB; od 7. 12. 2026. portal koristi
+  `logotype-on-light.webp`, 9,8 KB):
   odluka radi učitavanja, jer posjetitelj s Instagrama nema cache portala.
   - **Rutiranje:** statička datoteka ima prednost pred rewriteom `/(.*)`.
     Potvrđeno na produkciji za ostale statičke datoteke i lokalno s `vercel dev`
