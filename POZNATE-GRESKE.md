@@ -207,6 +207,16 @@ Ne vidi se izvana, ali otežava rad.
 **Osam grešaka u konzoli na svakom učitavanju** — `{{ }}` u SVG atributima,
 prije hidracije. Runtime ih prepiše ispravnim vrijednostima.
 *Čeka migraciju.*
+*Kandidat za provjeru (NETESTIRANO, stanje 7. 12. 2026.):* isti mehanizam kojim
+su 7. 12. riješeni `<img src>` tokeni — prefiks `sc-camel-` (npr.
+`sc-camel-src="{{ … }}"`, vidi NOTES.md §3) — mogao bi ukloniti i ove greške:
+`sc-camel-d`, `sc-camel-transform` na `<path>` (index.html, dva `{{ a.d }}`
+mjesta) i `sc-camel-width`/`sc-camel-height` na `<svg>` (kuća na nekretninama).
+Preduvjet je da runtime iz `sc-camel-<atribut>` postavi isti React prop; za
+`src` je to provjereno, za SVG atribute nije, a `sc-camel-view-box` već postoji
+u istoj datoteci. Ne vjerovati dok se ne izmjeri: broj grešaka u konzoli prije i
+poslije, te da se svi grafovi i kućice i dalje iscrtavaju (pogotovo hover i
+`transform` na kolačima).
 
 **`TRZISTE` je hardkodiran**, `marketApiUrl` nikad spojen.
 

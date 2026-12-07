@@ -4,7 +4,7 @@ Radni dnevnik projekta. Odluke, ograničenja i otvorene stavke.
 **Claude Code: pročitaj ovaj file prije svakog većeg zadatka i ažuriraj ga kad
 se donese nova odluka ili zatvori stavka.**
 
-Zadnje ažuriranje: 6. 12. 2026.
+Zadnje ažuriranje: 7. 12. 2026.
 
 ---
 
@@ -399,6 +399,23 @@ Zadnje ažuriranje: 6. 12. 2026.
   2021/914). Ne pisati DPF u politici privatnosti — jedan sekundarni izvor to
   tvrdi, ali je u suprotnosti s njihovim pravnim dokumentom. Resend je
   drugačiji slučaj: tamo DPF stoji.
+- **Atribut s `{{ }}` koji ima mrežnu posljedicu MORA imati `sc-camel-`
+  prefiks (`sc-camel-src="{{ … }}"`).** Cijeli predložak je u sirovom HTML-u i
+  preglednik ga parsira prije nego `support.js` hidrira stranicu. Običan
+  `<img src="{{ x }}">` zato odmah pokrene zahtjev za doslovnim URL-om
+  `{{ x }}`; zbog relativne putanje na dvosegmentnim rutama to je
+  `/kalkulatori/{{ x }}`, a catch-all rewrite na njega vrati cijeli HTML
+  (36–715 KB prije nego preglednik prekine skidanje, kad runtime prepiše
+  `src`). Primjer je bio `najVideo.thumb` (index.html:386) na SVAKOJ ruti.
+  S prefiksom u sirovom HTML-u nema `src` pa nema zahtjeva, a runtime iz
+  `sc-camel-src` postavlja isti React prop (provjereno: nijedan zahtjev s `{{`,
+  sličice se prikazuju na `/`, `/blog`, `/kalkulatori/hub`, člancima). Isti
+  prefiks vrijedi za svaki budući `src`, `srcset`, `poster` i slično; običan
+  tekst i atributi bez mrežnog učinka ne trebaju ga. Ista klasa problema kao
+  `{{ a.d }}` u SVG atributima (tamo su posljedica greške u konzoli, vidi
+  POZNATE-GRESKE.md). Provjera da nema novih: `grep -nE '<img[^>]*[^-]src="[^"]*\{\{' index.html`
+  (mora vratiti 0), te u pregledniku `performance.getEntriesByType('resource')`
+  filtrirano na `{{`.
 - **`aria-label` ne traži `sc-camel-` prefiks** — `support.js` ga propušta
   nepromijenjeno za obične DOM elemente (432-440). Prefiks postoji samo za
   pravu camelCase sintaksu bez crtice. Svih 76 polja obrasca ima `aria-label`
