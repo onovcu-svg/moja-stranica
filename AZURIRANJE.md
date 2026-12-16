@@ -73,23 +73,25 @@ priopćenja (list T1).
 
 **Izračunato iz toga:** `{KOSARICA_100}`, kumulativna inflacija za 5 i 10 godina.
 
-> **OTVORENO — 15.12.2026.: inflacija studeni 2026. iz KONAČNIH podataka.**
-> Prva procjena (DZS CIJ-2026-1-2/11, 1.12.2026., https://podaci.dzs.hr/2026/hr/120939)
-> daje godišnju 4,0 % i mjesečnu −0,3 %, ali NEMA tablicu s 13 skupina, pa
-> NIJE upisana (košarica bi ostala na listopadu, a izvor bi pisao „zadnji
-> podatak: studeni 2026."). Kad DZS objavi konačne podatke (15.12.), u JEDNOM
-> koherentnom commitu promijeni SVA mjesta:
-> 1. `TRZISTE.inflacija` (`val`, `prev` = 4,9, `datum` 'studeni 2026.')
-> 2. `ZADNJE_RAZDOBLJE` i `CPI[2026]`
-> 3. `KOSARICA`, svih 13 skupina (`w` i `r`) iz priloga T1
-> 4. kartica „Mjesečna promjena cijena" (broj i `sub` 'studeni / listopad 2026.')
-> 5. `FAQ` niz (naslovnica i `/cesta-pitanja`): stopa i izvedenice (10.000 €
->    kroz 10 godina, realni prinos)
-> 6. `CALC_META.inflacija.faq`: „realni prinos oko −x %" i „1,0xx^10"
-> 7. JSON-LD (`node scripts/gen-faq-jsonld.js`), zatim `check-faq-jsonld-sync.js`
-> 8. provjeri `{KOSARICA_100}`, kumulativnu inflaciju 5/10 godina i da isti broj
->    decimala (jedna) stoji svugdje.
-> Format ostaje jedna decimala ("4,0 %", kako DZS objavljuje).
+> **ZATVORENO — 16.12.2026.: inflacija studeni 2026. iz KONAČNIH podataka.**
+> Upisano iz CIJ-2026-1-1/11 (15.12.2026., https://podaci.dzs.hr/2026/hr/121175):
+> godišnja 4,0 %, mjesečna −0,3 % (jednako prvoj procjeni CIJ-2026-1-2/11, bez
+> revizije), `TRZISTE.inflacija` prev 4,9, `ZADNJE_RAZDOBLJE` 'studeni 2026.',
+> `CPI[2026]` 4,0, svih 13 stopa u `KOSARICA` (ponderi nepromijenjeni, potvrđeni
+> red po red), kartica „Mjesečna promjena cijena" (−0,3 % · studeni / listopad
+> 2026.), FAQ literali (6.755,64 €, −2,7 %, `1,04^10`) i JSON-LD. Sve u jednom
+> koherentnom commitu; detalji i brojke u IZVORI.md.
+> **Obrazac za sljedeći mjesec** (isti popis od osam mjesta): 1. `TRZISTE.inflacija`
+> (`val`, `prev`, `datum`), 2. `ZADNJE_RAZDOBLJE` i `CPI[2026]`, 3. `KOSARICA`
+> (13 stopa, usporedi i pondere), 4. kartica „Mjesečna promjena cijena" (broj i
+> `sub`), 5. `FAQ` niz (stopa i izvedenice), 6. `CALC_META.inflacija.faq`,
+> 7. `node scripts/gen-faq-jsonld.js` pa `check-faq-jsonld-sync.js`,
+> 8. provjeri `{KOSARICA_100}`, kumulativnu inflaciju 5/10 godina i jednu
+> decimalu svugdje. Izvedene brojke FAQ-a (10.000 / (1 + stopa)^10 i
+> (1,0115 / (1 + stopa) − 1)) pokazati na pregled prije upisa.
+> Uzmi KONAČNE podatke (T1 s 13 skupina), ne prvu procjenu — ona izlazi bez te
+> tablice pa košarica ne bi mogla ići zajedno sa stopom.
+
 ---
 
 ## 2. Plaće

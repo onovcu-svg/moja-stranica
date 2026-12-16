@@ -79,11 +79,31 @@ objavljene do 22. 11. 2026.)
   doprinosa (Σw·r/100) = 4,85 %, zbroj DZS-ovih objavljenih doprinosa 4,84 pp,
   naslovna stopa 4,9 % — isto očekivano odstupanje (−0,05 odnosno −0,06 pp).
   HICP za listopad: 4,4 % godišnje, 0,3 % mjesečno (NE koristi se).
+- Provjereno 16.12.2026: godišnje 4,0 %, mjesečno −0,3 % — **KONAČNI podaci**
+  za studeni, objavljeni 15.12.2026. (CIJ-2026-1-1/11,
+  https://podaci.dzs.hr/2026/hr/121175). Pročitano iz sirovog HTML-a stranice
+  priopćenja (tablica 1), ne iz medijskog prepisa. Prva procjena (CIJ-2026-1-2/11,
+  1.12.2026.) imala je iste stope (4,0 % / −0,3 %) i priopćenje o reviziji ne
+  govori; ta procjena NIJE imala tablicu s 13 skupina, pa je portal čekao
+  konačne podatke.
+  Svih 13 stopa (CPI, ECOICOP ver. 2, XI. 2026. / XI. 2025.): Prijevoz +13,8 %,
+  Stanovanje, voda, električna energija, plin i ostala goriva +9,3 %, Restorani
+  i usluge smještaja +5,6 %, Rekreacija, sport i kultura +5,0 %, Zdravstvo
+  +4,8 %, Usluge osiguranja i financijske usluge +4,7 %, Alkoholna pića i duhan
+  +3,5 %, Osobna njega, socijalna zaštita i razna roba i usluge +3,9 %, Usluge
+  obrazovanja +3,2 %, Informacije i komunikacije +3,1 %, Hrana i bezalkoholna
+  pića 0,0 %, Pokućstvo −0,7 %, Odjeća i obuća −8,5 %. Ponderi identični
+  listopadskima, red po red (svih 13 i ukupno 1 000,00). Zbroj doprinosa
+  (Σw·r/100) = 3,98 %, zbroj DZS-ovih objavljenih doprinosa 3,98 pp (Hrana u
+  tekstu bez doprinosa, tretirana kao 0), naslovna stopa 4,0 % — isto
+  očekivano odstupanje (−0,02 pp).
+  HICP za studeni: 3,8 % godišnje, −0,4 % mjesečno (NE koristi se).
 - **Brojke izvedene iz CPI-ja i upisane RUČNO** (ne preko tokena) mijenjaju se
-  zajedno s njim: `FAQ` niz (4,9 %, 10.000,00 € → 6.197,91 €; JSON-LD se zatim
+  zajedno s njim: `FAQ` niz (4,0 %, 10.000,00 € → 6.755,64 €; JSON-LD se zatim
   regenerira `node scripts/gen-faq-jsonld.js`) te `CALC_META.inflacija.faq`
-  (realni prinos oročenja približno −3,6 % = 1,0115 / 1,049 − 1; "10.000 / 1,049^10
-  ≈ 6.197,91 €"). Samo stopa u tim tekstovima dolazi tokenom `{CPI}`.
+  (realni prinos oročenja približno −2,7 % = 1,0115 / 1,04 − 1; "10.000 / 1,04^10
+  ≈ 6.755,64 €"). Zapis potencije prati stopu bez završne nule ("1,04", ne
+  "1,040"; odluka 16.12.2026.). Samo stopa u tim tekstovima dolazi tokenom `{CPI}`.
 - **HICP (harmonizirani indeks) NIJE CPI** — u istom priopćenju, u tablici T3,
   stoji i harmonizirana stopa (za srpanj 2026: 3,6 % godišnje, +0,6 %
   mjesečno). Lako se zamijeni s CPI-jem jer su brojevi blizu i u istom
