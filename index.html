@@ -5241,6 +5241,28 @@ const satiTxt = (min) => {
 // Puni tekstovi blogova, po slugu. Zadnji odjeljak svakog teksta ("Pogledaj ... u videu")
 // izdvojen je u ctaNaslov / ctaUvod / ctaTocke i prikazuje se kao poziv na video.
 const BLOG_TEKST = {
+  'hrvatski-investicijski-racun-hir': {
+    ctaNaslov: 'Što ćeš dobiti u videu?',
+    ctaUvod: 'U videu prolazim sve ono što ovdje nisam stigao:',
+    ctaTocke: ['kako riješiti strani porez na dividende unutar HIR-a', 'što su mi odgovorile banke, brokeri i društva kojima sam poslao upit', 'kako točno radi bonus od 50.000 eura', 'što se događa ako prestaneš biti porezni rezident', 'odgovore na najčešća pitanja: naknade, prijenos dionica i ETF-ova koje već imaš, Interactive Brokers, promjena posrednika i oslobođenje od poreza nakon dvije godine', 'moje mišljenje o zakonu i što ću ja napraviti čim HIR bude dostupan'],
+    blocks: [
+      { t: 'p', x: 'Ako si čekao da se priča o HIR-u konačno zaokruži, sada postoji konačan zakon. Dio pravila ostao je isti kao u ljetnom prijedlogu, a dio se promijenio, uglavnom u korist ulagača. Prođimo redom što to znači za tebe.' },
+      { t: 'h', x: 'Što je hrvatski investicijski račun?' },
+      { t: 'p', x: 'HIR je račun preko kojeg ulažeš u dionice, obveznice, fondove i ETF-ove. Otvarat ćeš ga kod brokera, gdje ulažeš samostalno, u banci ili kod društva koje upravlja portfeljima.' },
+      { t: 'p', x: 'U sve to možeš ulagati i danas, bez ikakvog posebnog računa. Razlika je u porezu. Izvan HIR-a plaćaš 12 posto poreza na dividende, kao i na zaradu od dionice koju si držao kraće od dvije godine. Unutar HIR-a taj porez u Hrvatskoj ne plaćaš. Nema ni ograničenja koliko često smiješ trgovati, jer je za račun važno samo koliko novca uplatiš i koliko isplatiš.' },
+      { t: 'p', x: 'Jedno treba odmah razjasniti: HIR nije državno jamstvo. Novac je uložen na tržištu, pa njegova vrijednost može rasti i padati. Država ne jamči ni prinos ni glavnicu. HIR je zakonski okvir unutar kojeg radiš ono što si i do sada mogao, uz određene prednosti i neka ograničenja.' },
+      { t: 'h', x: 'Zašto se država odriče poreza?' },
+      { t: 'p', x: 'Europljani puno štede, ali tržište kapitala koriste premalo. Kad ljudi kupuju dionice i obveznice, tvrtke lakše dolaze do novca za rast, a građani dobivaju priliku da njihova štednja dugoročno radi za njih. Zato je Europska komisija 2025. preporučila članicama da uvedu ovakve račune.' },
+      { t: 'h', x: 'Koja su pravila HIR-a?' },
+      { t: 'p', x: 'HIR može imati samo hrvatski porezni rezident, i to svatko samo jedan. Tijekom života na njega možeš uplatiti najviše 200.000 eura. Limit prati samo uplate. Recimo da uplatiš 10.000 eura i stanje naraste na 12.000 eura. Iskorišteno ti je i dalje 10.000 eura. Ako kasnije isplatiš 5.000 eura, limit se ne vraća. Evidenciju o svemu tome vodi SKDD, pa ne moraš sam brojati.' },
+      { t: 'p', x: 'U odnosu na ljetni prijedlog nestala je obveza da 20 posto ulaganja bude u Hrvatskoj. Nema ni prisilne diversifikacije, pa cijeli HIR možeš držati u jednom ETF-u. Promijenio se i bonus kojim se limit može povećati za dodatnih 50.000 eura, a uvjet za njega sada je fleksibilniji nego ljetos.' },
+      { t: 'p', x: 'Neke stvari su strože. Porezni rezident moraš biti cijelo vrijeme dok imaš račun, ne samo kad ga otvaraš. Račun za dijete i dalje postoji, s posebnim limitom od 50.000 eura koji ne troši tvoj, ali roditelj više ne može sam birati u što će se ulagati.' },
+      { t: 'p', x: 'Postoji i jedna stvar koju mnogi previde: HIR te oslobađa hrvatskog poreza, a strani porez na dividende može ostati.' },
+      { t: 'h', x: 'Zašto HIR ne možeš otvoriti već u siječnju?' },
+      { t: 'p', x: 'Zamisli da gradiš kuću. Zakon je građevinska dozvola, ali kuće još nema. Prvo treba projekt, a to su pravilnici Hanfe i upute SKDD-a. Zakon im za to daje najviše tri mjeseca, dakle do početka travnja. Zatim slijedi tehnički pregled: svaka banka, broker ili društvo koje želi nuditi HIR mora se prijaviti Hanfi i ući na popis ovlaštenih posrednika.' },
+      { t: 'p', x: 'Tek onda dolazi useljenje, odnosno prvi računi, realno početkom drugog kvartala 2027. To je normalna procedura, a pravila za tebe ostaju ista.' }
+    ]
+  },
   'tko-je-bio-warren-buffett': {
     ctaNaslov: 'Što ćeš dobiti u videu?',
     ctaUvod: 'U videu prolazim cijeli Buffettov život i sve brojke iza njega:',
@@ -5669,6 +5691,9 @@ const BLOG_TEKST = {
 // this.blogVeza(): 'calc:<tab>' otvara kalkulator, 'calc:kamata:<gMode>' njegov
 // nacin rada, 'pok:<kategorija>' otvara pokazatelje.
 const BLOG_VEZE = {
+  'hrvatski-investicijski-racun-hir': [
+    { a: 'calc:kamata:rast', tip: 'Kalkulator', n: 'Rezultat ulaganja', o: 'Upiši koliko možeš ulagati mjesečno i vidi kako se ulog povećava tijekom godina uz odabrani prinos.' }
+  ],
   'tko-je-bio-warren-buffett': [
     { a: 'calc:kamata:rast', tip: 'Kalkulator', n: 'Rezultat ulaganja', o: 'Upiši koliko možeš ulagati mjesečno i vidi kako se ulog povećava tijekom godina uz odabrani prinos.' }
   ],
@@ -5747,6 +5772,10 @@ const BLOG_VEZE = {
 };
 
 const OBJAVE = [
+  { yt: 'mbJM0CgcFR0', kat: 'Investiranje', datum: '19. prosinca 2026.', slug: 'hrvatski-investicijski-racun-hir',
+    naslov: 'Hrvatski investicijski račun je potvrđen: evo svih detalja',
+    opis: 'Sabor je izglasao zakon o HIR-u: unutar računa nema hrvatskog poreza na dividende, kamate ni zaradu od prodaje. Prvi računi tek početkom drugog kvartala 2027.',
+    istaknuto: 'Hrvatski investicijski račun (HIR) je potvrđen. Sabor je zakon izglasao 15. 12., a na snagu stupa 1. 1. 2027. Unutar HIR-a u Hrvatskoj ne plaćaš porez na dividende, kamate ni zaradu od prodaje. Prvi računi realno se očekuju tek početkom drugog kvartala 2027.' },
   { yt: '0Y1l8D8qCVU', kat: 'Investiranje', datum: '12. prosinca 2026.', slug: 'tko-je-bio-warren-buffett',
     naslov: 'Tko je bio Warren Buffett? Život, odluke i greške',
     opis: 'Warren Buffett umro je s 96 godina. Kako je izgradio Berkshire Hathaway, koje je greške priznao i što je savjetovao običnim ulagačima?',
@@ -6649,6 +6678,7 @@ const META_POK = {
 
 const META_BLOG_INDEX = { title: 'Blog i video sadržaj o osobnim financijama' + SUFIKS, desc: 'Članci i video sadržaj o plaćama, kreditima, ulaganju, mirovinama i financijskim navikama u Hrvatskoj, napisani jasno i bez financijskog žargona.' };
 const META_BLOG_DESC = {
+  'hrvatski-investicijski-racun-hir': 'Sabor je izglasao zakon o HIR-u: unutar računa nema hrvatskog poreza na dividende, kamate ni zaradu od prodaje. Prvi računi tek početkom drugog kvartala 2027.',
   'tko-je-bio-warren-buffett': 'Warren Buffett umro je s 96 godina. Kako je izgradio Berkshire Hathaway, koje je greške priznao i što je savjetovao običnim ulagačima?',
   'novi-zakon-potrosacki-krediti-2026': 'Novi Zakon o potrošačkim kreditima od 20. studenoga 2026.: što se stvarno mijenja za rate, oglase i prava potrošača, a što ostaje isto.',
   'sto-najbogatiji-rade-drugacije': 'Najbogatiji ne štede nužno više od ostalih, nego drugačije raspoređuju novac. Četiri lekcije iz izvještaja UBS-a, BCG-a, Allianza i ECB-a.',
