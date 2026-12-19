@@ -206,10 +206,26 @@ for (const m of blokTekst.matchAll(/izvori:\s*\[([\s\S]*?)\n\s*\]/g)) {
   }
 }
 
+// Blog napomene (BLOG_NAPOMENE): i slug clanka koji napomenu ima i svaki
+// `clanak:` na koji poveznica vodi moraju postojati u OBJAVE. Pokvarena
+// poveznica na vlastiti clanak inace ostaje neprimijecena mjesecima.
+const blokNapomene = isjecak(indexHtml, 'const BLOG_NAPOMENE = {', 'const OBJAVE = [', 'index.html BLOG_NAPOMENE');
+let brojNapomena = 0;
+let brojNapomenaVeza = 0;
+for (const m of blokNapomene.matchAll(/^  '([^']+)':\s*\[/gm)) {
+  brojNapomena++;
+  if (!objaveNaslovi.has(m[1])) problemi.push(`BLOG_NAPOMENE: slug "${m[1]}" ne postoji u OBJAVE`);
+}
+for (const m of blokNapomene.matchAll(/\bclanak:\s*'([^']*)'/g)) {
+  brojNapomenaVeza++;
+  if (!objaveNaslovi.has(m[1])) problemi.push(`BLOG_NAPOMENE: poveznica vodi na "${m[1]}", a taj slug ne postoji u OBJAVE`);
+}
+if (brojNapomena < 1) odustani('BLOG_NAPOMENE: nije izvucen nijedan unos - provjeri format');
+
 // ── Izvjestaj ────────────────────────────────────────────────────────────
 
 if (problemi.length === 0) {
-  console.log(`USKLADENO - ${sveRute.size} ruta usporedeno (index.html <-> middleware.js), ${blogDesc.size} blog slugova provjereno u sitemap.xml, ${brojIzvora} blog izvora (https).`);
+  console.log(`USKLADENO - ${sveRute.size} ruta usporedeno (index.html <-> middleware.js), ${blogDesc.size} blog slugova provjereno u sitemap.xml, ${brojIzvora} blog izvora (https), ${brojNapomena} blog napomena (${brojNapomenaVeza} poveznica).`);
   process.exit(0);
 } else {
   console.error(`RAZILAZENJE - ${problemi.length} problema:\n`);

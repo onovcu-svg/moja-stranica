@@ -563,6 +563,39 @@ Zadnje ažuriranje: 7. 12. 2026.
   `sto-najbogatiji-rade-drugacije`. **`llms.txt` ne prima pojedinačne blog
   članke** (vidi gore, „Nova ruta ili blog članak").
 
+- **Napomena na vrhu blog članka (`BLOG_NAPOMENE`, 19.12.2026.).** Sivi okvir
+  iznad teksta članka, namijenjen napomenama koje se pišu nad već objavljenim
+  tekstom — prvenstveno kad članak **zastari** (npr. zakon je u međuvremenu
+  izglasan). **Zastarjeli članak se ne briše ni ne prepisuje:** tekst ostaje
+  netaknut, a na vrh dolazi napomena s poveznicom na novi članak.
+  - **Gdje je:** konstanta `BLOG_NAPOMENE` u `index.html`, između `BLOG_VEZE` i
+    `OBJAVE` (izvan područja koja `check-meta-sync.js` reže za `BLOG_TEKST` i
+    `OBJAVE`). Prikaz je u predlošku članka (`clanak.imaNapomenu` /
+    `clanak.napomena`), mapiranje u objektu `clanak` pored `slicni`.
+  - **Oblik unosa:** ključ je slug članka koji napomenu ima, vrijednost je lista
+    dijelova koji se ispisuju redom, bez razmaka među njima (razmak se piše u
+    samom `t`). `{ t: '…' }` daje **obični tekst**, `{ t: '…', clanak: '<slug>' }`
+    daje **poveznicu** na `/blog/<slug>` (isti `href` + klik bez reloada kao
+    kartice „Pročitaj i ovo"). Primjer: `'hrvatski-investicijski-racun-2027': [
+    { t: 'Zakon je u međuvremenu izglasan — ' }, { t: 'pogledaj novi članak o
+    HIR-u', clanak: 'hrvatski-investicijski-racun-hir' }, { t: '.' } ]`.
+  - **Što se promijenilo:** okvir je prije bio `disclaimerRano`, **hardkodiran
+    na jedan slug** (`50-eura-mjesecno-u-etf`, tekst upisan u ternarni izraz u
+    `clanak`). Sada se uključuje unosom u `BLOG_NAPOMENE` za bilo koji članak;
+    tekst za `50-eura-mjesecno-u-etf` preseljen je doslovno. Izmjereno prije i
+    poslije (1440 i 375 px, svijetla i tamna tema: tekst, pravokutnik, stilovi,
+    položaj redaka, susjedni elementi, visina stranice) — **identično**. Uz
+    `promoIstaknuto` (podebljani okvir ispod) i dalje vrijedi stari uvjet po
+    slugu; njega ova promjena ne dira.
+  - **Provjera:** `check-meta-sync.js` od sada provjerava da **slug članka s
+    napomenom** i **svaki `clanak:` u napomeni postoje u `OBJAVE`** (pokvarena
+    poveznica na vlastiti članak pada u buildu umjesto da mjesecima ostane
+    neprimijećena). Ispis: „N blog napomena (M poveznica)". Provjereno
+    negativnim testom na kopiji s pogrešnim slugom (exit 1).
+  - **Ograničenje:** poveznica je samo u napomeni; u tijelu članka poveznice i
+    dalje nisu podržane (vidi „Izvori" gore). Stil poveznice: boja naglaska
+    (`--acc`) i podcrtano — portal nema drugi stil za poveznice u tekstu.
+
 - **Ulaganje (mod "rast"): ukupno razdoblje (uplate + isplata) staje na 70 godina
   (`HARD_STOP`, bilo 50).** Stara granica nije imala objašnjenje u kodu, a 40 godina
   uplate dopuštalo je samo 10 godina isplate, dok je realan scenarij 40 + 25–30.

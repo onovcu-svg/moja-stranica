@@ -2908,8 +2908,8 @@
               <img sc-camel-src="{{ hr.src }}" alt="{{ hr.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
             </sc-for>
           </div>
-          <sc-if value="{{ clanak.imaDisclaimerRano }}">
-          <div style="background:var(--sec);border-radius:14px;padding:14px 18px;margin-bottom:14px;font-weight:300;font-size:13px;line-height:1.6;color:var(--soft);text-wrap:pretty">{{ clanak.disclaimerRano }}</div>
+          <sc-if value="{{ clanak.imaNapomenu }}">
+          <div style="background:var(--sec);border-radius:14px;padding:14px 18px;margin-bottom:14px;font-weight:300;font-size:13px;line-height:1.6;color:var(--soft);text-wrap:pretty"><sc-for list="{{ clanak.napomena }}" as="np"><sc-if value="{{ np.nijeLink }}"><span>{{ np.x }}</span></sc-if><sc-if value="{{ np.jeLink }}"><a href="{{ np.href }}" sc-camel-on-click="{{ np.otvori }}" style="color:var(--acc);text-decoration:underline;text-underline-offset:2px;cursor:pointer">{{ np.x }}</a></sc-if></sc-for></div>
           </sc-if>
           <sc-if value="{{ clanak.imaPromoIstaknuto }}">
           <div style="background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:clamp(26px,4vh,38px);font-weight:600;font-size:14.5px;line-height:1.5;color:var(--ink);text-wrap:pretty">{{ clanak.promoIstaknuto }}</div>
@@ -5768,6 +5768,20 @@ const BLOG_VEZE = {
   'zivimo-li-bolje-nego-2013': [
     { a: 'pok:place', tip: 'Pokazatelj', n: 'Rad i plaće', o: 'Prosječna i medijalna plaća tijekom godina, neto i bruto.' },
     { a: 'pok:inflacija', tip: 'Pokazatelj', n: 'Inflacija', o: 'Koliko je od rasta plaće pojela inflacija.' }
+  ]
+};
+
+// Napomena u sivom okviru na vrhu clanka (iznad teksta). Dijelovi se ispisuju
+// redom: { t } je obican tekst, { t, clanak: '<slug>' } je poveznica na drugi
+// blog clanak (slug mora postojati u OBJAVE - provjerava check-meta-sync.js).
+const BLOG_NAPOMENE = {
+  '50-eura-mjesecno-u-etf': [
+    { t: 'Dugogodišnji sam zaposlenik InterCapitala i trenutačno Growth Strategist u Geniusu. Ova objava i projekt nisu plaćeni oglas ni suradnja. Od aktivacije putem promo koda nemam nikakvu naknadu, on služi za nagrađivanje gledatelja i praćenje uspješnosti pojedinog videa.' }
+  ],
+  'hrvatski-investicijski-racun-2027': [
+    { t: 'Zakon je u međuvremenu izglasan — ' },
+    { t: 'pogledaj novi članak o HIR-u', clanak: 'hrvatski-investicijski-racun-hir' },
+    { t: '.' }
   ]
 };
 
@@ -8783,10 +8797,10 @@ class Component extends DCLogic {
       imaVeze: (BLOG_VEZE[cSlug] || []).filter((v) => v.a !== 'proj').length > 0,
       projLink: (() => { const p = (BLOG_VEZE[cSlug] || []).find((v) => v.a === 'proj'); return p ? { tip: p.tip, n: p.n, o: p.o, href: this.hrefFor(this.blogVezaPatch(p.a)), go: this.lnk(this.blogVeza(p.a)) } : null; })(),
       imaProjLink: (BLOG_VEZE[cSlug] || []).some((v) => v.a === 'proj'),
-      disclaimerRano: cSlug === '50-eura-mjesecno-u-etf'
-        ? 'Dugogodišnji sam zaposlenik InterCapitala i trenutačno Growth Strategist u Geniusu. Ova objava i projekt nisu plaćeni oglas ni suradnja. Od aktivacije putem promo koda nemam nikakvu naknadu, on služi za nagrađivanje gledatelja i praćenje uspješnosti pojedinog videa.'
-        : '',
-      imaDisclaimerRano: cSlug === '50-eura-mjesecno-u-etf',
+      napomena: (BLOG_NAPOMENE[cSlug] || []).map((p) => p.clanak
+        ? { jeLink: true, nijeLink: false, x: p.t, href: '/blog/' + p.clanak, otvori: this.lnk(() => { this.setState({ blogOpen: p.clanak }, () => this._syncUrl()); if (typeof window !== 'undefined') { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } }) }
+        : { jeLink: false, nijeLink: true, x: p.t, href: '', otvori: null }),
+      imaNapomenu: !!BLOG_NAPOMENE[cSlug],
       promoIstaknuto: cSlug === '50-eura-mjesecno-u-etf'
         ? 'Prilikom registracije iskoristi promo kod ONOVCU i dobit ćeš nagradu nakon aktivacije svog prvog portfelja.'
         : '',
