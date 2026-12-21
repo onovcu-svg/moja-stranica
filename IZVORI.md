@@ -7,8 +7,9 @@ odakle. Prije svake izmjene brojke: otvori izvor, prepiši, zapiši razdoblje.
 **Pravilo: isključivo primarni izvor (DZS, HNB, HZMO, HANFA, APN, NN).
 Nikad medijski portal, nikad agregator, nikad drugi kalkulator.**
 
-Zadnja potpuna provjera: 21. 8. 2026. (inflacija i mirovinski fondovi (HANFA) ažurirani
-22. 11. 2026. na listopad; plaće i HZMO ažurirani 21. 10. 2026.; plaće za rujan nisu
+Zadnja potpuna provjera: 21. 8. 2026. (inflacija ažurirana 22. 11. 2026. na listopad;
+mirovinski fondovi (HANFA) ažurirani 21. 12. 2026. na studeni; plaće i HZMO ažurirani
+21. 10. 2026.; plaće za rujan nisu
 objavljene do 22. 11. 2026.)
 
 ---
@@ -383,10 +384,12 @@ objavljene do 22. 11. 2026.)
 - Izvor: HANFA, mjesečno izvješće
 - Pregled svih mjesečnih izvješća: https://www.hanfa.hr/statistika/mjesecna-izvjesca/
 - RSS (globalan, sve HANFA vijesti, ne samo statistika): https://hanfa.hr/rss
-- Zadnje korišteno: listopad 2026. — xlsx `mi-11_26.xlsx`
-  (https://www.hanfa.hr/media/nhfjep4g/mi-11_26.xlsx); priopćenje za listopad još
-  nije na popisu izvješća (adresa .../mjesecno-izvjesce-za-listopad-2026/ vraća 404)
-  (prethodno rujan 2026. — https://hanfa.hr/vijesti/mjesecno-izvjesce-za-rujan-2026;
+- Zadnje korišteno: studeni 2026. — xlsx `mi-12_26.xlsx` (Mjesečno izvješće br. 12/2026,
+  objavljeno 18. 12. 2026.; adresa datoteke: dopuniti)
+  (prethodno listopad 2026. — xlsx `mi-11_26.xlsx`
+  (https://www.hanfa.hr/media/nhfjep4g/mi-11_26.xlsx); priopćenje za listopad nije
+  bilo na popisu izvješća, adresa .../mjesecno-izvjesce-za-listopad-2026/ vraćala 404;
+  rujan 2026. — https://hanfa.hr/vijesti/mjesecno-izvjesce-za-rujan-2026;
   kolovoz 2026. — https://hanfa.hr/vijesti/mjesecno-izvjesce-za-kolovoz-2026)
 - Ritam: mjesečno
 - Provjereno 18.8.2026: kategorija B 73,73 % (A 23,16 %, C 3,11 %),
@@ -436,6 +439,34 @@ objavljene do 22. 11. 2026.)
   `otvoreni`/`zatvoreni`/`imovinaOtvoreni`/`imovinaZatvoreni`. Pri svakom ažuriranju
   treba promijeniti oba mjesta (AZURIRANJE.md tvrdi da se ta dva polja
   izračunavaju, što za kod nije točno).
+- Provjereno 21.12.2026 (xlsx `mi-12_26.xlsx`, 2.348.323 B, lokalna kopija iz
+  Downloads; naslovnica: br. 12, Zagreb 18.12.2026., „Studeni 2026."; tablice 1.1,
+  1.2, 1.8, 1.9, 1.11, 1.15, 1.18, 1.22). Ćelije: članstvo OMF „Stanje na kraju
+  tekućeg mjeseca" list 3 (`P24`/`Q24`/`R24`/`S24`), imovina OMF list 6
+  (`B25`/`B26`/`B27`, tisuće €), MIREX list 6 (red 42 = A, 47 = B, 52 = C; stupci
+  `H` = 12 mj., `G` = od početka godine, `K` = 10 god.), `STUP2_B_ISPOD55` list 3
+  (`I38:I45`), ODMF članstvo list 8 (`J12`, „Kraj razdoblja"), ZDMF članstvo list 12
+  (`B30`), imovina ODMF list 10 (`B18`) i ZDMF list 14 (`B31`), obje u tisućama €.
+  OMF ukupno 2.436.210 članova (A 598.903 = 24,58 %, B 1.769.200 = 72,62 %,
+  C 68.107 = 2,80 %), neto imovina A 1.994,8 / B 25.863,8 / C 1.381,3 mil €
+  (zbroj 29,2 mlrd €). MIREX 12 mj. / od početka godine / 10 god.: A 12,49 / 11,41 /
+  8,33 %, B 7,07 / 6,59 / 5,18 %, C 0,66 / 0,79 / 2,16 % (sirovi decimalni zapisi
+  × 100, zaokruženo na 2 decimale; npr. B od početka godine 0,0658829 → 6,5883 →
+  6,59). `STUP2_B_ISPOD55` = 1.450.388 (zbroj tablice 1.2, B, dobi ≤18 do 50-54:
+  355 · 5.503 · 119.726 · 213.118 · 260.316 · 295.659 · 298.295 · 257.416; kontrola:
+  ukupno B u tablici 1.2 = 1.769.200 = B u tablici 1.1). DMF: 469.977 ODMF + 52.504
+  ZDMF = 522.481 članova; neto imovina 1.534,95 mil € (ODMF) + 310,01 mil € (ZDMF) =
+  1,84 mlrd €. Kontrola kontinuiteta: „Stanje na početku mjeseca" u tablici 1.1
+  (2.432.680; A 591.868, B 1.771.153, C 69.659) jednako je vrijednostima unesenima
+  22.11.2026.; imovina umanjena za mjesečnu promjenu daje prošlomjesečne iznose
+  (1.962,0 / 25.816,1 / 1.402,0; ODMF 1.528,20; ZDMF 308,55).
+  **Revizije preliminarnih podataka:** „Početak razdoblja" ODMF u tablici 1.11 je
+  467.726 (uneseno 22.11.: 467.706, razlika 20); ZDMF 52.504 − mjesečna promjena 333 =
+  52.171 (uneseno: 52.170, razlika 1). Tablice 1.11 i 1.18 označene su kao
+  preliminarni podaci. Tablice 1.12 i 1.19 (struktura ODMF/ZDMF po dobi) kvartalni su
+  podaci za rujan 2026. i portal ih ne koristi.
+  HZMO (1. stup) nije dirano (`ZADNJE_HZMO` ostaje rujan 2026.), pa banner na
+  `/pokazatelji/mirovine` prikazuje „rujan 2026. / studeni 2026.".
 
 ## Nekretnine — indeks cijena
 
