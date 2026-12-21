@@ -724,6 +724,18 @@ Zadnje ažuriranje: 7. 12. 2026.
   Odbačene varijante: sitni potpis ispod fotografije (preslab) i kartica ispod
   fotografije. `<a>` mora imati `display:block` i `color:inherit` (globalno
   pravilo za `a` inače boji tekst u akcent).
+- **Nagrada na „O meni" i u JSON-LD-u (21. 12. 2026.).** Kartica u bloku „Mediji"
+  (`PRESS`, prvi element jer je niz poredan od najnovijeg): `tip: 'Nagrada'`,
+  medij „Zagrebačka burza", datum „10. prosinca 2026." (dan dodjele; objava na
+  zse.hr je od 11. 12.), poveznica na objavu. Naslov bloka „Gostovanja i
+  spominjanja." namjerno nije mijenjan. **JSON-LD `Person` je ručno pisan** (kao i
+  `WebSite` i `WebApplication`; generira se samo `FAQPage.mainEntity`) i
+  `check-faq-jsonld-sync.js` ga ne provjerava (uspoređuje samo dio od
+  `"mainEntity":[`). Polje `award` dodano 21. 12. 2026.: „Nagrada Akademije
+  Zagrebačke burze za doprinos edukaciji o tržištu kapitala (2026.)" — tekstualno
+  polje, za više nagrada postaje niz. Mora odgovarati onome što je vidljivo na
+  stranici (naslovnica i „O meni"); ako se kartica ili blok na naslovnici ukloni,
+  ukloni i `award`.
 
 ---
 

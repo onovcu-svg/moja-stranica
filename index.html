@@ -214,7 +214,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://onovcu.hr/#website","name":"O novcu","inLanguage":"hr-HR","publisher":{"@id":"https://onovcu.hr/#person"}},
-{"@type":"Person","@id":"https://onovcu.hr/#person","name":"Marko Bogdan","jobTitle":"Stručnjak za financijsku edukaciju","knowsAbout":["osobne financije","porez na dohodak","krediti","ulaganje","inflacija"],"sameAs":["https://www.linkedin.com/in/marko-bogdan-866b3877/","https://www.youtube.com/@onovcu?sub_confirmation=1"]},
+{"@type":"Person","@id":"https://onovcu.hr/#person","name":"Marko Bogdan","jobTitle":"Stručnjak za financijsku edukaciju","knowsAbout":["osobne financije","porez na dohodak","krediti","ulaganje","inflacija"],"award":"Nagrada Akademije Zagrebačke burze za doprinos edukaciji o tržištu kapitala (2026.)","sameAs":["https://www.linkedin.com/in/marko-bogdan-866b3877/","https://www.youtube.com/@onovcu?sub_confirmation=1"]},
 {"@type":"WebApplication","@id":"https://onovcu.hr/#webapp","name":"Besplatni financijski kalkulatori","description":"Kalkulatori plaće, kredita, ulaganja i inflacije za Hrvatsku u 2026., prilagođeni važećim propisima. Bez registracije, izračun ostaje u pregledniku.","url":"https://onovcu.hr/kalkulatori/hub","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"featureList":["Kalkulator plaće 2026: bruto u neto","Kalkulator kredita: anuiteti i otplatni plan","Kalkulator ulaganja i složene kamate","Kalkulator inflacije za Hrvatsku","Koliko je novac izgubio na vrijednosti"],"isPartOf":{"@id":"https://onovcu.hr/#website"}},
 {"@type":"FAQPage","@id":"https://onovcu.hr/#faq","mainEntity":[
 {"@type":"Question","name":"Kako se izračunava neto plaća u Hrvatskoj u 2026.?","acceptedAnswer":{"@type":"Answer","text":"Iz bruto 1 plaće prvo odlaze doprinosi za mirovinsko osiguranje: 15 % za I. stup i 5 % za II. stup. Ono što ostane je dohodak. Od dohotka se odbija osobni odbitak (osnovno 600,00 € mjesečno, uvećan za djecu i uzdržavane članove), a na ostatak se primjenjuje porezna stopa tvojega grada ili općine: niža do 5.000,00 € osnovice, viša iznad toga. Prirez više ne postoji zasebno, integriran je u porezne stope."}},
@@ -6646,6 +6646,7 @@ const dHr = (iso) => {
 };
 
 const PRESS = [
+  { medij: 'Zagrebačka burza', tema: 'Nagrada Akademije Zagrebačke burze za doprinos edukaciji o tržištu kapitala', datum: '10. prosinca 2026.', tip: 'Nagrada', url: 'https://zse.hr/hr/dodijeljene-nagrade-zagrebacke-burze-3690/3690' },
   { medij: 'RTL Danas', tema: 'Samci danas slave svoj dan, ali računi ne: Život bez bolje polovice sve je skuplji', datum: '11. studenoga 2026.', tip: 'TV gostovanje', url: 'https://youtu.be/jlv_iBP3hlw' },
   { medij: 'HRT Dnevnik', tema: 'Kako se snaći na opasnom financijskom tržištu', datum: '31. listopada 2026.', tip: 'TV gostovanje', url: 'https://youtu.be/bkDxsO38y0A' },
   { medij: 'HRT Dnevnik', tema: 'Nekretnine i burza kao opcije za dugoročno ulaganje', datum: '25. rujna 2026.', tip: 'TV gostovanje', url: 'https://youtu.be/WzROqNrq7_g' },
