@@ -709,6 +709,21 @@ Zadnje ažuriranje: 7. 12. 2026.
   sponzorstvo" uklonjeni. Naslovi, opisi i logotipi sponzora **ostaju**.
 - Regija Resenda: **EU (Irska, eu-west-1)**. Metapodaci se ipak obrađuju u
   SAD-u pod DPF-om — tako i piše u politici privatnosti.
+- **Nagrada na naslovnici (21. 12. 2026.).** Jedan blok u hero sekciji, ispod
+  uvodnog teksta (dva odlomka) a iznad gumba „Isprobaj kalkulatore" / „Edukacije
+  za tvrtke". Nadnaslov „Nagrada 2026" (Saira 600, 13 px, akcent boja,
+  `letter-spacing:.04em`, kao ostali nadnaslovi na portalu — bez velikih slova),
+  ispod njega službeni naziv **doslovno**: „Nagrada Akademije Zagrebačke burze za
+  doprinos edukaciji o tržištu kapitala" (Saira 500, 16 px, `--ink`,
+  `text-wrap:balance`, najviše dva retka). Sve centrirano, bez crte, ikona, okvira
+  i medalja. Cijeli blok je jedna poveznica (`target="_blank" rel="noopener"`) na
+  objavu na zse.hr; adresa i datumi u `IZVORI.md`. Bez trajnog podcrtavanja:
+  podcrtava se samo tekst nagrade (ne nadnaslov), samo na hover
+  (`.hero-nagrada:hover .hero-nagrada-t`, u `@media (hover: hover)`). Razmak
+  iznad i ispod bloka jednak je razmaku odlomak → gumbi (`clamp(26px,4vh,36px)`).
+  Odbačene varijante: sitni potpis ispod fotografije (preslab) i kartica ispod
+  fotografije. `<a>` mora imati `display:block` i `color:inherit` (globalno
+  pravilo za `a` inače boji tekst u akcent).
 
 ---
 

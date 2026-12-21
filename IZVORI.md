@@ -643,6 +643,23 @@ objavljene do 22. 11. 2026.)
 
 ---
 
+## Nagrada Zagrebačke burze (naslovnica)
+
+- Izvor: Zagrebačka burza (zse.hr), objava „DODIJELJENE NAGRADE ZAGREBAČKE BURZE":
+  https://zse.hr/hr/dodijeljene-nagrade-zagrebacke-burze-3690/3690
+  (popis svih nagrada za 2026.: https://zse.hr/hr/nagrade-zagrebacke-burze-2026/3692)
+- Objava na zse.hr: 11. 12. 2026.; svečana dodjela održana 10. 12. 2026. (hotel
+  Westin). Objava navodi: Nagradu Akademije Zagrebačke burze za doprinos edukaciji
+  o tržištu kapitala dobio je Marko Bogdan za edukativni projekt „O novcu".
+- Tekst na naslovnici je službeni naziv nagrade, doslovno: „Nagrada Akademije
+  Zagrebačke burze za doprinos edukaciji o tržištu kapitala" (uz nadnaslov
+  „Nagrada 2026"). Poveznica vodi na objavu iznad.
+- Rezervni izvor, nije korišten: HRT/Hina, 10. 12. 2026.
+  https://vijesti.hrt.hr/gospodarstvo/dodijeljene-nagrade-zagrebacke-burze-koncaru-zlatna-dionica-13053724
+- Ne mijenja se mjesečno; provjeravati samo ako se adresa objave promijeni.
+
+---
+
 ## Postupak ažuriranja
 
 1. Otvori izvor iz ovog filea. Nikad Google, nikad portal.

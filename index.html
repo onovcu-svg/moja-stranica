@@ -73,6 +73,8 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
   body { background: #FFF; color: #09090B; font-family: "Saira", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  /* Naslovnica, redak s nagradom: podcrtavanje samo teksta nagrade (ne nadnaslova), samo na hover. */
+  @media (hover: hover) { .hero-nagrada:hover .hero-nagrada-t { text-decoration: underline; } }
   /* Iste varijable i na :root: ako klasa na korijenskom elementu iz bilo kojeg
      razloga izostane (Safari, offline paket), boje i dalje postoje. */
   :root, html, body { --bg:#FFFFFF; --sec:#F4F4F5; --card:#FFFFFF; --field:#FFFFFF; --ink:#09090B; --soft:#696972; --line:#E4E4E7; --line2:#D4D4D8; --acc:#DC2626; --tint:#FEF2F2; --inv:#09090B; --invInk:#FAFAFA; --invSoft:#A1A1AA; --invLine:#27272A; --sh:0 1px 2px rgba(9,9,11,.04),0 8px 30px rgba(9,9,11,.06); --shUp:0 2px 6px rgba(9,9,11,.06),0 18px 50px rgba(9,9,11,.10); color-scheme: light; }
@@ -301,6 +303,11 @@
       <h1 style="font-weight:700;font-size:clamp(40px,7.6vw,86px);line-height:1.02;letter-spacing:-.042em;margin:0 auto clamp(18px,3vh,26px);max-width:16ch;text-wrap:balance">Novac nije kompliciran.</h1>
       <p style="font-weight:400;font-size:clamp(17px,2.1vw,22px);line-height:1.5;letter-spacing:-.015em;color:var(--ink);max-width:46ch;margin:0 auto 14px;text-wrap:pretty"><strong style="font-weight:600">„O novcu” je hrvatski portal za financijsku pismenost.</strong> Besplatni kalkulatori, najvažniji domaći pokazatelji i edukativni sadržaji, prilagođeni hrvatskom kontekstu.</p>
       <p style="font-weight:300;font-size:clamp(15px,1.7vw,17.5px);line-height:1.55;color:var(--soft);max-width:52ch;margin:0 auto clamp(26px,4vh,36px);text-wrap:pretty">Cilj mi je pomoći ti izbjeći financijske greške koje te mogu skupo koštati.</p>
+      <!-- Nagrada Akademije Zagrebačke burze (zse.hr, objava od 11. 12. 2026.) -->
+      <a class="hero-nagrada" href="https://zse.hr/hr/dodijeljene-nagrade-zagrebacke-burze-3690/3690" target="_blank" rel="noopener" style="display:block;max-width:min(100%,40ch);margin:0 auto clamp(26px,4vh,36px);text-align:center;color:inherit;text-decoration:none">
+        <div style="font-weight:600;font-size:13px;letter-spacing:.04em;line-height:1.3;color:var(--acc);margin-bottom:6px">Nagrada 2026</div>
+        <div class="hero-nagrada-t" style="font-weight:500;font-size:16px;line-height:1.45;color:var(--ink);text-underline-offset:3px;text-wrap:balance">Nagrada Akademije Zagrebačke burze za doprinos edukaciji o tržištu kapitala</div>
+      </a>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:clamp(26px,4vh,38px)">
         <a href="/kalkulatori/hub" sc-camel-on-click="{{ on.lnkCalc }}" style="background:var(--acc);color:#FFF;border:none;border-radius:980px;padding:18px 36px;cursor:pointer;font-weight:600;font-size:clamp(16px,1.8vw,18.5px);letter-spacing:-.015em;box-shadow:0 8px 30px rgba(220,38,38,.28);transition:opacity .2s,transform .2s" style-hover="opacity:.9;transform:scale(1.04)">Isprobaj kalkulatore</a>
         <a href="/edukacija" sc-camel-on-click="{{ on.lnkB2b }}" style="background:transparent;color:var(--ink);border:1px solid var(--line2);border-radius:980px;padding:18px 32px;cursor:pointer;font-weight:600;font-size:clamp(16px,1.8vw,18.5px);letter-spacing:-.015em;transition:all .2s" style-hover="border-color:var(--ink);transform:scale(1.03)">Edukacije za tvrtke</a>
