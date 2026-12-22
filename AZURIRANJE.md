@@ -172,6 +172,13 @@ plus iznose novih poslova. I prekoračenje i kreditne kartice.
 **Izračunato:** razlike nominalna/EKS, godišnja promjena, usporedba anuiteta —
 sve iz zadnjeg indeksa.
 
+**Uz G2 ažuriraj i stopu na oročenje** u FAQ-u kalkulatora inflacije
+(`CALC_META.inflacija.faq`): HNB **tablica G1**, list `EUR`, kućanstva, red
+**„od 6 mjeseci do 1 godine"**, zadnji mjesec. S njom ručno mijenjaj oznaku
+„(HNB, mjesec godina.)" i **realni prinos** = (1 + stopa) / (1 + inflacija) − 1.
+Realni prinos mijenja se i sa svakom novom inflacijom. Ćeliju i formulu zapiši
+u IZVORI.md.
+
 ---
 
 ## 4. Mirovine

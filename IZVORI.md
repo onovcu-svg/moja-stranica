@@ -102,7 +102,8 @@ objavljene do 22. 11. 2026.)
 - **Brojke izvedene iz CPI-ja i upisane RUČNO** (ne preko tokena) mijenjaju se
   zajedno s njim: `FAQ` niz (4,0 %, 10.000,00 € → 6.755,64 €; JSON-LD se zatim
   regenerira `node scripts/gen-faq-jsonld.js`) te `CALC_META.inflacija.faq`
-  (realni prinos oročenja približno −2,7 % = 1,0115 / 1,04 − 1; "10.000 / 1,04^10
+  (realni prinos oročenja približno −2,2 % = 1,0167 / 1,04 − 1, stopa oročenja
+  iz HNB tablice G1, vidi "Kamatne stope i iznosi kredita"; "10.000 / 1,04^10
   ≈ 6.755,64 €"). Zapis potencije prati stopu bez završne nule ("1,04", ne
   "1,040"; odluka 16.12.2026.). Samo stopa u tim tekstovima dolazi tokenom `{CPI}`.
 - **HICP (harmonizirani indeks) NIJE CPI** — u istom priopćenju, u tablici T3,
@@ -243,7 +244,7 @@ objavljene do 22. 11. 2026.)
   kućanstvima (novi poslovi), vagani mjesečni prosjeci
 - Stranica: https://www.hnb.hr/statistika/statisticki-podaci/financijski-sektor/druge-monetarne-financijske-institucije/kreditne-institucije/kamatne-stope
 - Lokalna kopija tablice: `h-g2-2.xlsx` (nije u repozitoriju)
-- Zadnje korišteno: srpanj 2026.
+- Zadnje korišteno: listopad 2026.
 - Ritam: mjesečno
 - Provjereno 18.8.2026: stambeni 2,90 %, gotovinski nenamjenski 5,42 %,
   novi stambeni krediti 316,59 mil € — poklapa se s kodom u decimalu.
@@ -252,6 +253,26 @@ objavljene do 22. 11. 2026.)
   Lipanjske vrijednosti u tablici (prije ovog ažuriranja) poklapale su se s
   onim što je portal imao, mapiranje stupaca potvrđeno neovisnim
   preračunom "godišnje promjene" (ZI−12) iz postojećih nizova.
+- Provjereno 22.12.2026 (`h-g2.xlsx` sa stranice HNB-a, datoteka od
+  30.11.2026., list `EUR`): dodana TRI mjeseca, kolovoz, rujan i listopad 2026.
+  (stupci FW, FX, FY; portal je dotad bio na srpnju = FV), u svih 14 `KS_*`
+  nizova, `KS_MJ` 175 → 178. **Bez revizija**: svih 175 ranijih mjeseci u portalu
+  poklapa se s tablicom. Listopad: stambeni 2,92 % (FY19), stambeni EKS 3,29 %
+  (FY76), gotovinski nenamjenski 5,45 % (FY31), EKS 5,78 % (FY78), novi stambeni
+  krediti 420,68 mil € (FY52), gotovinski 461,89 mil € (FY64).
+  `TRZISTE.stambeni.prev` = 2,94 (rujan, FX19). Iznosi se uzimaju iz bloka
+  nominalnih stopa (redci 52, 64, 47), ne iz bloka EKS (85, 87, 84).
+  Uočeno, NIJE dirano: `KS_EKSGOTOVINSKI`, `KS_EKSOSTALE` i
+  `KS_IZNOSGOTOVINSKI` imaju `null` za siječanj 2023., a tablica ima 5,79, 5,69
+  i 189,90.
+- **Kamata na oročenje u FAQ-u kalkulatora inflacije** (`CALC_META.inflacija.faq`,
+  "Je li oročenje isplativo uz trenutnu inflaciju?"): HNB **tablica G1**,
+  `h-g1.xlsx`, list `EUR`, **ćelija FY16** (kućanstva, oročeni depoziti od 6
+  mjeseci do 1 godine, novi poslovi, listopad 2026.) = **1,67 %**. Realni prinos
+  = 1,0167 / 1,04 − 1 = **−2,2 %** (inflacija 4,0 %, studeni 2026.). Stopa i
+  oznaka mjeseca u tekstu upisane su RUČNO: mijenjaju se s HNB ažuriranjem, a
+  realni prinos i sa svakom novom inflacijom. Prijašnjih 1,15 % nije imalo
+  dokumentiran izvor (u kodu od prvog uploada 17.8.2026.).
 - **ODLUKA (18.8.2026, revidirana 19.8.): portal prikazuje i nominalnu i
   EKS.** Kartice na vrhu prikazuju nominalnu (2,90 % stambeni, 5,42 %
   gotovinski), a tablica niže na istoj stranici ("Prosječne kamatne stope na
