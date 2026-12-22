@@ -311,9 +311,9 @@ objavljene do 22. 11. 2026.)
 - Izvor: HZMO, "Aktualna statistika za <mjesec> — isplata u <mjesec+1>"
 - Pregled: https://www.mirovinsko.hr/hr/statistika/860
 - Pregled osnovnih podataka: https://www.mirovinsko.hr/hr/statistika/3757
-- Zadnje korišteno: rujan 2026. (isplata u listopadu)
-  https://www.mirovinsko.hr/hr/aktualna-statistika-za-rujan-2026-isplata-u-listopadu-2026/148
-  (prethodno kolovoz 2026. — isti oblik adrese, s nazivom mjeseca)
+- Zadnje korišteno: studeni 2026. (isplata u prosincu)
+  https://www.mirovinsko.hr/hr/aktualna-statistika-za-studeni-2026-isplata-u-prosincu-2026/148
+  (prethodno rujan 2026. i kolovoz 2026. — isti oblik adrese, s nazivom mjeseca)
   (napomena 1.9.2026: stara URL adresa za lipanj sad preusmjerava/prikazuje isti,
   najnoviji sadržaj — HZMO očito ne drži zasebne arhivirane stranice po mjesecu,
   nego prepisuje istu adresu. Nema načina provjeriti prošlu objavu preko URL-a.)
@@ -321,12 +321,12 @@ objavljene do 22. 11. 2026.)
 - Provjereno 18.8.2026: 721,73 € i 46,50 % i 1:1,46 — poklapa se u decimalu.
 - **Definicija koju portal prikazuje, ne mijenjati bez odluke:**
   prosječna UKUPNA starosna mirovina, ZOMO, BEZ međunarodnih ugovora
-  (rujan 2026: 533.246 korisnika). HZMO objavljuje i druge brojke za
+  (studeni 2026: 534.278 korisnika). HZMO objavljuje i druge brojke za
   "prosječnu mirovinu" (sveukupno s DVO/ZOHBDR/HVO, s međunarodnim ugovorima)
   — nisu istog obuhvata. Kartica za 40+ godina staža koristi ISTI obuhvat
   (vidi ODLUKU 3.10.2026. niže).
 - Udio u plaći se računa prema neto plaći koju HZMO sam navodi u objavi. Za
-  rujansku statistiku to je kolovoz 2026. (1.543 €), dakle mirovina i plaća
+  statistiku za studeni 2026. to je listopad 2026. (1.555 €), dakle mirovina i plaća
   NISU iz istog mjeseca. Tako to radi i HZMO.
 - **Udjeli mirovine u plaći (46,50 % i 56,65 %) se PREUZIMAJU od HZMO-a, ne
   računaju iz `prosjecnaMirovina`/`prosjecnaPlaca`.** HZMO ih objavljuje
@@ -364,6 +364,23 @@ objavljene do 22. 11. 2026.)
   Omjer 1,46 bio je upisan i kao literal na dva mjesta u `POK_KAT.mirovine`
   (rečenica u `bluf` i kartica "Zaposlenih po umirovljeniku") — oba
   prepisana na 1,45.
+- Provjereno 22.12.2026. (statistika za studeni 2026., izvorna HTML stranica
+  HZMO-a; datoteke te objave na poslužitelju nose datum 21.12.2026.):
+  osiguranici 1.754.632 (933.059 muškaraca, 821.573 žene), korisnici mirovina
+  1.236.448, odnos 1 : 1,42 (bio 1 : 1,45); prosječna ukupna starosna
+  netomirovina (ZOMO, bez međunarodnih ugovora) 760,74 € za 534.278 korisnika,
+  udio u plaći 48,92 %; 40+ godina staža 1.082,27 €, udio 69,60 %; HZMO oba
+  udjela računa s plaćom za listopad 2026. (1.555 €).
+  `TRZISTE.mirovina.prev` = **760,25 €** (listopad 2026.): datoteka
+  `osnovni-podatci-2026-11-HR.xlsx` (isplata u studenome), list
+  `NOVO GRAF+TABLICA`, redak "Ukupno starosna mirovina" (dio bez međunarodnih
+  ugovora), ćelija **C52** (broj korisnika B52 = 534.304). Listopadska objava
+  nije bila zasebno unesena na portal. Razlika 0,49 € manja je od praga 0,5 €
+  pa ticker i kartica pokazuju "bez promjene".
+  Osiguranici i korisnici mirovina uzeti su iz istih polja HTML stranice kao u
+  rujanskom unosu (ukupno, uz podjelu na muškarce i žene); rujanska stranica je
+  prepisana pa usporedba jedne uz drugu nije moguća, a gornja xlsx datoteka te
+  dvije brojke ne sadrži.
 - **ODLUKA (3.10.2026): mjera za 40+ godina staža promijenjena.** Prijašnja
   vrijednost (879,69 €) ne postoji ni u jednom HZMO PDF-u koji je otvoren
   (siječanj, lipanj, srpanj i kolovoz 2026.) — nije utvrđeno što je bila.
@@ -377,7 +394,8 @@ objavljene do 22. 11. 2026.)
   statistike prikazuje samo tekući mjesec, ali PDF-ovi ostaju dostupni. Red za
   40+ staža, potvrđeno: prosinac 2025. 1.005,68 € · svibanj 2026. 1.030,72 € ·
   srpanj 2026. 1.029,44 € · kolovoz 2026. 1.075,72 € · rujan 2026. 1.082,54 €
-  (zadnja vrijednost iz HTML stranice, PDF za listopad nije otvoren).
+  · listopad 2026. 1.082,33 € (`…-2026-11-HR.xlsx`, C66) · studeni 2026.
+  1.082,27 € (HTML stranica).
 - **Usklađivanje mirovina:** AVM od 1.7.2026. iznosi 15,64 €, usklađivanje
   5,40 % (prethodno 14,84 €, 2,68 %). Odluka 26. sjednice Upravnog vijeća HZMO-a,
   26.8.2026. (Vlada RH: https://vlada.gov.hr/aktualna-vrijednost-mirovine-od-1-srpnja-2026-povecana-za-5-40-posto/47190).
