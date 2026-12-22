@@ -135,8 +135,9 @@ objavljene do 22. 11. 2026.)
 
 - Izvor: DZS, priopćenja "Prosječne mjesečne neto i bruto plaće"
 - Pregled: https://podaci.dzs.hr/hr/podaci/trziste-rada/
-- Zadnje korišteno: rujan 2026. — RAD-2026-1-1/9, https://podaci.dzs.hr/2026/hr/120955
-  (prethodno kolovoz 2026. — RAD-2026-1-1/8, https://podaci.dzs.hr/2026/hr/121041;
+- Zadnje korišteno: listopad 2026. — RAD-2026-1-1/10, https://podaci.dzs.hr/2026/hr/121179
+  (prethodno rujan 2026. — RAD-2026-1-1/9, https://podaci.dzs.hr/2026/hr/120955;
+  kolovoz 2026. — RAD-2026-1-1/8, https://podaci.dzs.hr/2026/hr/121041;
   srpanj 2026. — https://podaci.dzs.hr/2026/hr/121009)
 - Ritam: mjesečno, s ~2 mjeseca zaostatka (zato ZADNJE_PLACE kasni za CPI-om)
 - Provjereno 18.8.2026: neto 1.552 €, bruto 2.178 €, medijalna neto 1.324 € — poklapa se.
@@ -175,6 +176,14 @@ objavljene do 22. 11. 2026.)
   na `[2026, 1543, 1346, 2177, 1859]`; ručna kartica "Prosječna bruto plaća"
   (literal, ne token) usklađena na 2.177,00 €. `PLACE_PUNE` i dalje izuzima
   2026. (rast 2010.-2025. nepromijenjen). `STUP1` (HZMO) NIJE dirano.
+- Provjereno 22.12.2026 (izvorni HTML priopćenja RAD-2026-1-1/10 od 21.12.2026.,
+  https://podaci.dzs.hr/2026/hr/121179, ne medijski prepis): listopad 2026. neto
+  **1.555 €**, bruto **2.195 €**, medijalna neto **1.357 €**, medijalna bruto
+  **1.879 €**. `TRZISTE.placaProsjek.prev` = 1543 (rujan). `PLACE_GOD` zadnji
+  redak PREPISAN na `[2026, 1555, 1357, 2195, 1879]`; ručna kartica "Prosječna
+  bruto plaća" (literal) usklađena na 2.195,00 €. **Zamka:** u tablici 1
+  priopćenja uz listopad stoje 1.543 (neto) i 2.170 (bruto) — to je prosjek
+  siječanj–listopad, NE rujan. `STUP1` (HZMO) NIJE diran.
 - Minimalna bruto plaća: Uredba Vlade RH, NN 132/2025 → 1.050,00 € za 2026.
   https://mrosp.gov.hr/vijesti/minimalna-placa-za-2026-godinu-1-050-eura-bruto/13826
   Mijenja se jednom godišnje, uredbom u listopadu za sljedeću godinu.
