@@ -67,6 +67,7 @@ const META_BLOG_INDEX = { title: 'Blog i video sadržaj o osobnim financijama' +
 // u jedan zapis po slugu, jer ovdje nema zasebnog OBJAVE izvora - vidi
 // napomenu o mirroru na vrhu datoteke.
 const META_BLOG = {
+  'besplatni-racun-usporedba-banaka': { title: 'Besplatni račun u banci: što nudi koja banka u 2027.' + SUFIKS, desc: 'Usporedba besplatnih računa u 18 banaka: cijena mobilne aplikacije, gotovina, online nalozi i dva besplatna podizanja na bankomatu druge banke.' },
   'hrvatski-investicijski-racun-hir': { title: 'Hrvatski investicijski račun je potvrđen: evo svih detalja' + SUFIKS, desc: 'Sabor je izglasao zakon o HIR-u: unutar računa nema hrvatskog poreza na dividende, kamate ni zaradu od prodaje. Prvi računi tek početkom drugog kvartala 2027.' },
   'tko-je-bio-warren-buffett': { title: 'Tko je bio Warren Buffett? Život, odluke i greške' + SUFIKS, desc: 'Warren Buffett umro je s 96 godina. Kako je izgradio Berkshire Hathaway, koje je greške priznao i što je savjetovao običnim ulagačima?' },
   'novi-zakon-potrosacki-krediti-2026': { title: 'Novi zakon o potrošačkim kreditima 2026: što se stvarno mijenja' + SUFIKS, desc: 'Novi Zakon o potrošačkim kreditima od 20. studenoga 2026.: što se stvarno mijenja za rate, oglase i prava potrošača, a što ostaje isto.' },

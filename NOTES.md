@@ -255,9 +255,9 @@ Zadnje ažuriranje: 7. 12. 2026.
   je izvor greške: `mirKat` i `projPort` su tretirani kao "podtab" po analogiji
   s `pokKat`, iako prvi ne mijenjaju rutu a `pokKat` mijenja. Provjera je
   mehanička: mijenja li kontrola `_pathFor()` izlaz.
-  U kodu ne postoji nijedan link koji cilja određeni dio stranice (kotva/hash) -
-  nema legitimnog razloga da bilo koja PRAVA navigacija ostavi korisnika usred
-  stranice. `_onPopState` (natrag/naprijed) do 18.8. NIJE resetirao skrol -
+  Jedina iznimka su sidra na podnaslove blog članka (`/blog/<slug>#<id>`, od
+  29.12.2026., vidi „Blog: blokovi teksta"); svaka druga PRAVA navigacija ide na
+  vrh. `_onPopState` (natrag/naprijed) do 18.8. NIJE resetirao skrol -
   popravljeno dodavanjem istog `window.scrollTo(0,0)` + `resetHScroll()`
   poziva, i postavljanjem `history.scrollRestoration = 'manual'` u
   `componentDidMount()` da preglednikovo vlastito vraćanje skrol pozicije na
@@ -550,11 +550,11 @@ Zadnje ažuriranje: 7. 12. 2026.
   prelazi najveći mogući. Izračunato s 30 g. 0 mj." (stari tekst "duži od 40
   godina" ostao je samo za zatvoriti, koji nema gornju granicu).
 
-- **Blog članak može imati blok „Izvori" (`izvori` u `BLOG_TEKST`).** Poveznice u
-  samom tekstu NISU podržane: `x` se ispisuje kao običan tekst (`{{ b.x }}`), pa
-  se HTML escapira i prikazuje doslovno — izmjereno, `<a>` ostaje tekst. Dodavanje
-  poveznica u tekst tražilo bi vlastiti mini-jezik i izmjenu prikaza svih članaka,
-  pa je odabran zaseban blok nakon teksta: `[{ n, u, d }]`, `u` mora počinjati s
+- **Blog članak može imati blok „Izvori" (`izvori` u `BLOG_TEKST`).** Poveznice
+  unutar rečenice NISU podržane: `x` se ispisuje kao običan tekst (`{{ b.x }}`), pa
+  se HTML escapira i prikazuje doslovno — izmjereno, `<a>` ostaje tekst. Zato
+  vanjski izvori idu u zaseban blok nakon teksta (poveznica na drugi članak je
+  cijeli redak, blok `v`): `[{ n, u, d }]`, `u` mora počinjati s
   `https://` (provjerava `check-meta-sync.js`, renderer inače ne ispisuje
   poveznicu). Napomena o jeziku se računa iz oznake `l` po izvoru (`l: 'hr'` =
   hrvatski; bez oznake = engleski, pa stariji članci ostaju isti): svi hrvatski
@@ -592,9 +592,41 @@ Zadnje ažuriranje: 7. 12. 2026.
     poveznica na vlastiti članak pada u buildu umjesto da mjesecima ostane
     neprimijećena). Ispis: „N blog napomena (M poveznica)". Provjereno
     negativnim testom na kopiji s pogrešnim slugom (exit 1).
-  - **Ograničenje:** poveznica je samo u napomeni; u tijelu članka poveznice i
-    dalje nisu podržane (vidi „Izvori" gore). Stil poveznice: boja naglaska
-    (`--acc`) i podcrtano — portal nema drugi stil za poveznice u tekstu.
+  - **Sidro:** unos s `clanak` smije imati i `sidro` (`id` podnaslova u ciljnom
+    članku): `{ t: '…', clanak: '<slug>', sidro: '<id>' }`.
+  - **Stil poveznice:** boja naglaska (`--acc`) i podcrtano — portal nema drugi
+    stil za poveznice u tekstu. Isti stil koristi blok `v`.
+
+- **Blog: blokovi teksta (`BLOG_TEKST[slug].blocks`, prošireno 29.12.2026.).**
+  - `p` odlomak, `li` stavka, `h` podnaslov, `h3` manji podnaslov. `h` i `h3`
+    smiju imati `id` (mala slova, brojke i crtice, jedinstven u članku).
+  - `v` — redak s poveznicom na drugi članak: `{ t: 'v', x: 'tekst', clanak:
+    '<slug>', sidro: '<id>' }` (`sidro` neobavezan). Ključevi `clanak` pa `sidro`
+    tim redoslijedom — tako ih čita `check-meta-sync.js`.
+  - `t` — tablica: `{ t: 't', stupci: [...], redovi: [[...]], veze: [...], logo:
+    [...] }`. `veze` i `logo` su neobavezni i poravnati s `redovi` po rednom
+    broju (prazan niz = nema). Veza ide na prvi stupac samo ako počinje s
+    `https://`. Na mobitelu se tablica pomiče unutar okvira, prvi stupac stoji.
+  - Tablica nema `x`: novi tip bloka bez `x` mora se uvrstiti u `tekstBloka`
+    (vrijeme čitanja).
+  - Logotipi banaka: `assets/banke/` (preuzeti sa službenih stranica banaka
+    29.12.2026., SVG očišćen, rasterski smanjeni u WebP; nisu preoblikovani ni
+    prebojani). Bez okvira: stoje na podlozi tablice, lijevo, jednake visine
+    (22 px, mobitel 18 px). Bijela podloga samo u tamnoj temi i samo za one na
+    popisu u CSS-u (`.on-dark .on-tbl-logo img:is(...)`); novi logotip s tamnim
+    slovima dodati tamo.
+
+- **Sidra u blogu.** `/blog/<slug>#<id>` skače na podnaslov ispod ljepljivog
+  zaglavlja (`skociNaSidro`). Položaj se računa iz `offsetTop`, ne iz
+  `getBoundingClientRect` — ulazna animacija članka pomiče ga za 14 px. Skok se
+  ponavlja do 1,2 s (hidracija, font) i prekida čim korisnik dotakne stranicu.
+  Spremljeni skrol (natrag/naprijed) pamti se po `pathname + hash`.
+
+- **Objava bez videa (bez `yt`).** Oznaka „Blog", bez poveznica na YouTube i bez
+  poziva na video (i kad su `cta*` polja već upisana). Slika: `slika` (ima
+  prednost i kad postoji `yt`) > YouTube sličica > `/assets/og-image.jpg`
+  (`slikaObjave`). Video na početnoj uzima prvu objavu koja ima `yt`, ne nužno
+  `OBJAVE[0]`. Dodavanje `yt` je jedina izmjena potrebna da postane videočlanak.
 
 - **Ulaganje (mod "rast"): ukupno razdoblje (uplate + isplata) staje na 70 godina
   (`HARD_STOP`, bilo 50).** Stara granica nije imala objašnjenje u kodu, a 40 godina

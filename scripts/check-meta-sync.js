@@ -222,10 +222,32 @@ for (const m of blokNapomene.matchAll(/\bclanak:\s*'([^']*)'/g)) {
 }
 if (brojNapomena < 1) odustani('BLOG_NAPOMENE: nije izvucen nijedan unos - provjeri format');
 
+// Poveznice medju clancima: blok `v` u BLOG_TEKST i neobavezno `sidro` (i ondje i u
+// BLOG_NAPOMENE). Slug mora postojati u OBJAVE, a sidro mora biti `id` nekog
+// podnaslova u ciljnom clanku. Ocekuje redoslijed `clanak: '...', sidro: '...'`.
+const tekstPoSlugu = new Map();
+const poceci = [...blokTekst.matchAll(/^  '([^']+)':\s*\{/gm)];
+poceci.forEach((m, i) => {
+  tekstPoSlugu.set(m[1], blokTekst.slice(m.index, i + 1 < poceci.length ? poceci[i + 1].index : blokTekst.length));
+});
+const VEZA = /\bclanak:\s*'([^']*)'(?:\s*,\s*sidro:\s*'([^']*)')?/g;
+let brojVezaUTekstu = 0;
+for (const m of blokTekst.matchAll(VEZA)) {
+  brojVezaUTekstu++;
+  if (!objaveNaslovi.has(m[1])) problemi.push(`BLOG_TEKST: poveznica vodi na "${m[1]}", a taj slug ne postoji u OBJAVE`);
+}
+for (const m of [...blokTekst.matchAll(VEZA), ...blokNapomene.matchAll(VEZA)]) {
+  if (m[2] === undefined) continue;
+  const cilj = tekstPoSlugu.get(m[1]) || '';
+  if (!new RegExp(`\\bid:\\s*'${m[2].replace(/[^\w-]/g, '\\$&')}'`).test(cilj)) {
+    problemi.push(`sidro "${m[2]}" ne postoji kao id u clanku "${m[1]}"`);
+  }
+}
+
 // ── Izvjestaj ────────────────────────────────────────────────────────────
 
 if (problemi.length === 0) {
-  console.log(`USKLADENO - ${sveRute.size} ruta usporedeno (index.html <-> middleware.js), ${blogDesc.size} blog slugova provjereno u sitemap.xml, ${brojIzvora} blog izvora (https), ${brojNapomena} blog napomena (${brojNapomenaVeza} poveznica).`);
+  console.log(`USKLADENO - ${sveRute.size} ruta usporedeno (index.html <-> middleware.js), ${blogDesc.size} blog slugova provjereno u sitemap.xml, ${brojIzvora} blog izvora (https), ${brojNapomena} blog napomena (${brojNapomenaVeza} poveznica), ${brojVezaUTekstu} poveznica u tekstu clanaka.`);
   process.exit(0);
 } else {
   console.error(`RAZILAZENJE - ${problemi.length} problema:\n`);

@@ -103,6 +103,36 @@
     :is(a, button)[style*="border-radius"]:not([data-seg-active]):not(:disabled):active { transform: scale(.98); }
   }
   input, select, textarea, button { font-family: inherit; color: inherit; }
+  /* Sidra u blogu: kad preglednik sam skoči na #id (npr. ponovni Enter u adresnoj
+     traci), podnaslov ne smije završiti ispod ljepljivog zaglavlja (98px + 16px). */
+  article h2[id], article h3[id] { scroll-margin-top: 114px; }
+  /* Blog tablica (blok t): na uskom ekranu pomiče se vodoravno unutar svog okvira,
+     a prvi stupac ostaje na mjestu. border-collapse:separate jer sticky ćelija uz
+     collapse ne nosi svoje crte sa sobom. */
+  .on-tbl { border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; margin: 4px 0 22px; }
+  .on-tbl table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; line-height: 1.45; }
+  .on-tbl th, .on-tbl td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  .on-tbl tbody tr:last-child > * { border-bottom: 0; }
+  .on-tbl thead th { background: var(--sec); font-weight: 500; font-size: 12px; color: var(--soft); }
+  .on-tbl tr > :first-child { position: sticky; left: 0; z-index: 1; border-right: 1px solid var(--line); }
+  .on-tbl tbody th { background: var(--bg); font-weight: 600; }
+  /* Logotip stoji izravno na podlozi tablice (bez okvira), lijevo poravnat i
+     jednake visine; širina slijedi omjer logotipa. Naziv banke je ispod. */
+  .on-tbl-ime { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 150px; }
+  .on-tbl-logo { display: block; height: 22px; }
+  .on-tbl-logo img { display: block; box-sizing: content-box; width: auto; height: 22px; max-width: none; }
+  /* Erste: datoteka ima bijele kuteve oko zaobljene pločice; na tamnom se vide. */
+  .on-tbl-logo img[src$="/erste.svg"] { clip-path: inset(.6px round 3px); }
+  /* Tamna tema: bijela podloga tijesno uz logotip, samo za one koji se bez nje ne
+     vide (crna ili tamna slova) i za one s bijelom podlogom već u datoteci.
+     Negativna margina: logotip ostaje poravnat i jednako visok kao ostali.
+     Novi logotip s tamnim slovima dodati na ovaj popis. */
+  .on-dark .on-tbl-logo img:is([src$="/agram.webp"], [src$="/imex.webp"], [src$="/istarska.webp"], [src$="/kentbank.svg"], [src$="/partner.webp"], [src$="/raiffeisen.svg"], [src$="/samoborska.webp"], [src$="/slatinska.svg"], [src$="/zagrebacka.svg"]) { background: #FFF; padding: 3px 4px; margin: -3px -4px; border-radius: 3px; }
+  @media (max-width: 600px) {
+    .on-tbl th, .on-tbl td { padding: 10px; }
+    .on-tbl-ime { min-width: 0; width: 140px; }
+    .on-tbl-logo, .on-tbl-logo img { height: 18px; }
+  }
   input[type="range"] { -webkit-appearance: none; appearance: none; height: 3px; background: var(--line2); border-radius: 3px; outline: none; }
   input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #FFF; cursor: grab; border: none; box-shadow: 0 1px 4px rgba(0,0,0,.3), 0 0 0 1px rgba(0,0,0,.08); }
   input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -2924,10 +2954,52 @@
           <sc-for list="{{ clanak.blocks }}" as="b" hint-placeholder-count="12">
             <div>
               <sc-if value="{{ b.isH }}">
-                <h2 style="font-weight:600;font-size:clamp(20px,2.4vw,26px);line-height:1.2;letter-spacing:-.03em;margin:clamp(28px,4vh,40px) 0 12px;text-wrap:balance">{{ b.x }}</h2>
+                <h2 id="{{ b.id }}" style="font-weight:600;font-size:clamp(20px,2.4vw,26px);line-height:1.2;letter-spacing:-.03em;margin:clamp(28px,4vh,40px) 0 12px;text-wrap:balance">{{ b.x }}</h2>
               </sc-if>
               <sc-if value="{{ b.isP }}">
                 <p style="font-weight:300;font-size:16.5px;line-height:1.72;margin:0 0 16px;text-wrap:pretty">{{ b.x }}</p>
+              </sc-if>
+              <sc-if value="{{ b.isH3 }}">
+                <h3 id="{{ b.id }}" style="font-weight:600;font-size:clamp(17px,1.8vw,19px);line-height:1.3;letter-spacing:-.02em;margin:clamp(20px,3vh,28px) 0 10px;text-wrap:balance">{{ b.x }}</h3>
+              </sc-if>
+              <sc-if value="{{ b.isV }}">
+                <p style="font-weight:300;font-size:16.5px;line-height:1.72;margin:0 0 16px;text-wrap:pretty"><a href="{{ b.href }}" sc-camel-on-click="{{ b.otvori }}" style="color:var(--acc);text-decoration:underline;text-underline-offset:2px;cursor:pointer">{{ b.x }}</a></p>
+              </sc-if>
+              <sc-if value="{{ b.isT }}">
+                <div class="on-tbl" data-hscroll tabindex="0" role="region" aria-label="Tablica">
+                  <sc-raw-table style="min-width:{{ b.minW }}">
+                    <sc-raw-thead>
+                      <sc-raw-tr>
+                        <sc-for list="{{ b.stupci }}" as="st">
+                          <sc-raw-th scope="col">{{ st.x }}</sc-raw-th>
+                        </sc-for>
+                      </sc-raw-tr>
+                    </sc-raw-thead>
+                    <sc-raw-tbody>
+                      <sc-for list="{{ b.redovi }}" as="r">
+                        <sc-raw-tr>
+                          <sc-raw-th scope="row">
+                            <sc-if value="{{ r.jeLink }}">
+                              <a class="on-tbl-ime" href="{{ r.href }}" target="_blank" rel="noopener" style="color:inherit">
+                                <sc-if value="{{ r.imaLogo }}"><span class="on-tbl-logo"><img sc-camel-src="{{ r.logo }}" alt="" loading="lazy"></span></sc-if>
+                                <span style="color:var(--acc)">{{ r.ime }}</span>
+                              </a>
+                            </sc-if>
+                            <sc-if value="{{ r.nijeLink }}">
+                              <span class="on-tbl-ime">
+                                <sc-if value="{{ r.imaLogo }}"><span class="on-tbl-logo"><img sc-camel-src="{{ r.logo }}" alt="" loading="lazy"></span></sc-if>
+                                <span>{{ r.ime }}</span>
+                              </span>
+                            </sc-if>
+                          </sc-raw-th>
+                          <sc-for list="{{ r.celije }}" as="c">
+                            <sc-raw-td>{{ c.x }}</sc-raw-td>
+                          </sc-for>
+                        </sc-raw-tr>
+                      </sc-for>
+                    </sc-raw-tbody>
+                  </sc-raw-table>
+                </div>
               </sc-if>
               <sc-if value="{{ b.isLi }}">
                 <div style="display:flex;gap:11px;align-items:flex-start;margin:0 0 10px;padding-left:2px">
@@ -5248,6 +5320,130 @@ const satiTxt = (min) => {
 // Puni tekstovi blogova, po slugu. Zadnji odjeljak svakog teksta ("Pogledaj ... u videu")
 // izdvojen je u ctaNaslov / ctaUvod / ctaTocke i prikazuje se kao poziv na video.
 const BLOG_TEKST = {
+  'besplatni-racun-usporedba-banaka': {
+    blocks: [
+      { t: 'p', x: 'Banke u Hrvatskoj od 1. siječnja 2026. moraju ponuditi račun s paketom besplatnih usluga svima koji na račun primaju plaću, mirovinu ili drugo redovito primanje. Od 1. siječnja 2027. uz takav račun idu i dva besplatna podizanja gotovine mjesečno na bankomatu druge banke.' },
+      { t: 'p', x: 'Paket nije jednak u svim bankama. U nastavku je usporedba 18 banaka: koliko naplaćuju mobilnu aplikaciju, gdje besplatno podižeš gotovinu, koliko stoji online nalog i koliko platiš na bankomatu druge banke.' },
+      { t: 'h', x: 'Što je uključeno u svakoj banci' },
+      { t: 'p', x: 'U svakoj banci besplatni su otvaranje, vođenje i zatvaranje računa, debitna kartica i plaćanje njome u trgovinama, primanje uplata u eurima i polaganje gotovine, osim obrade kovanica.' },
+      { t: 'p', x: 'Kod dviju usluga zakon izbor prepušta banci. Besplatno mora biti internetsko ili mobilno bankarstvo, a ne nužno oboje. Slično je s gotovinom: banka bira hoće li podizanje biti besplatno na šalteru ili na njezinu bankomatu, a neke nude oboje. Umirovljenici i osjetljive skupine, primjerice korisnici određenih socijalnih naknada, u svojoj banci besplatno podižu novac na oba mjesta.' },
+      { t: 'h', id: 'sto-nudi-koja-banka', x: 'Što nudi koja banka' },
+      { t: 'p', x: 'Banke su poredane po abecedi. Iznosi su iz dokumenata o naknadama koje banke dostavljaju Hrvatskoj narodnoj banci, provjereno 29. prosinca 2026. Klik na ime banke otvara njezin dokument.' },
+      { t: 't', stupci: ['Banka', 'Internetsko bankarstvo', 'Mobilna aplikacija, mjesečno', 'Besplatna gotovina u svojoj banci', 'Online nalog u drugu banku'],
+        redovi: [
+          ['Addiko', '1,79 €', 'besplatno', 'bankomat', '0,30 €'],
+          ['Agram', 'besplatno', '1,33 €', 'bankomat', '0,40 €'],
+          ['BKS', 'besplatno', '1,20 €', 'bankomat (i mreža EGCP), za šalter nije navedeno', '0,25 %, od 0,27 do 1,75 €'],
+          ['Erste', 'besplatno', '1,50 €, od 1. 3. 2027. 2 €', 'bankomat i šalter', '0,40 €'],
+          ['HPB', 'besplatno', '1,33 €', 'bankomat i šalter', '0,35 €'],
+          ['Imex', 'besplatno', 'cijena nije navedena', 'bankomat i šalter', '0,27 €'],
+          ['Istarska kreditna banka', 'besplatno (osnovna verzija)', '1,20 €', 'bankomat, za šalter nije navedeno', '0,36 €'],
+          ['Karlovačka', 'besplatno', '1,50 €', 'bankomat i šalter', '0,40 €'],
+          ['KentBank', 'besplatno', '1,06 €', 'bankomat', '0,50 €'],
+          ['Kovanica', 'besplatno', '2 €', 'šalter, za vlastiti bankomat nije navedeno', '1,50 €'],
+          ['OTP', 'besplatno (OTPmini)', '1 € (OTPgo)', 'bankomat', '0,35 €'],
+          ['Partner', 'besplatno', 'besplatno', 'bankomat, za šalter nije navedeno', '0,15 € do 500 €, 0,25 € do 5.000 €'],
+          ['PBZ', 'besplatno', '1,59 €', 'bankomat i šalter', '0,33 €'],
+          ['Podravska', 'besplatno', '1,46 €', 'bankomat', '0,40 €'],
+          ['Raiffeisen', 'besplatno', '2 €', 'bankomat', '0,60 €'],
+          ['Samoborska', 'besplatno', 'besplatno', 'bankomat, za šalter nije navedeno', '0,40 €, na dan valute 0,46 €'],
+          ['Slatinska', 'besplatno', '1,79 €', 'bankomat, za šalter nije navedeno', '0,39 €'],
+          ['Zagrebačka', 'besplatno', '1,33 €', 'bankomat', '0,35 €']
+        ],
+        veze: [
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5758',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6035',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6011',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5901',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5879',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5785',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5850',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6239',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5765',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6122',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6180',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6030',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6101',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5938',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6208',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6160',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6110',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5759'
+        ],
+        logo: ['/assets/banke/addiko.webp', '/assets/banke/agram.webp', '/assets/banke/bks.svg', '/assets/banke/erste.svg', '/assets/banke/hpb.svg', '/assets/banke/imex.webp', '/assets/banke/istarska.webp', '/assets/banke/karlovacka.svg', '/assets/banke/kentbank.svg', '/assets/banke/kovanica.webp', '/assets/banke/otp.webp', '/assets/banke/partner.webp', '/assets/banke/pbz.svg', '/assets/banke/podravska.svg', '/assets/banke/raiffeisen.svg', '/assets/banke/samoborska.webp', '/assets/banke/slatinska.svg', '/assets/banke/zagrebacka.svg'] },
+      { t: 'p', x: 'Gdje u stupcu za gotovinu piše samo bankomat, šalter nije uključen u paket, osim za umirovljenike i osjetljive skupine.' },
+      { t: 'h', x: 'Koliko te račun stvarno stoji' },
+      { t: 'p', x: 'Najčešći su troškovi mobilna aplikacija i online nalozi. Aplikacija je besplatna u Addiku, Partner banci i Samoborskoj banci, a drugdje stoji od 1 do 2 eura mjesečno. U Addiku se zato plaća internetsko bankarstvo. Za Imex banku cijena aplikacije nije navedena u dokumentu.' },
+      { t: 'p', x: 'Plaćanje računa nije dio paketa. Za svaki online nalog u drugu banku plaćaš naknadu, a naplaćivati se mogu i trajni nalozi i izravna terećenja. Uz aplikaciju i deset online naloga mjesečno, od kojih nijedan nije veći od 500 eura, ukupan trošak kreće se od 1,50 eura u Partner banci do 17 eura u Banci Kovanici. U većini banaka to je između 4 i 6 eura mjesečno, odnosno od 48 do 72 eura godišnje.' },
+      { t: 'p', x: 'Taj iznos usporedi s cijenom paketa koji sada imaš. Ako su u njemu već uključeni nalozi i aplikacija, razlika može biti manja nego što se čini.' },
+      { t: 'h', id: 'bankomati-drugih-banaka', x: 'Bankomati drugih banaka' },
+      { t: 'p', x: 'Dva besplatna podizanja mjesečno imaš samo ako si ugovorio paket besplatnih usluga. Običan tekući račun nije dovoljan. Isto pravo imaju i osjetljive skupine s osnovnim računom.' },
+      { t: 'p', x: 'Pravo vrijedi na bankomatima svih drugih banaka u Hrvatskoj. Ne odnosi se na bankomate koje vode tvrtke koje nisu banke, primjerice Euronet, pa prije potvrde provjeri čiji je bankomat i prikazuje li naknadu na ekranu.' },
+      { t: 'p', x: 'Od trećeg podizanja u mjesecu plaćaš redovnu naknadu svoje banke. Zadnji stupac pokazuje koliko je to za 100 eura.' },
+      { t: 't', stupci: ['Banka', 'Naknada po podizanju', 'Za 100 €'],
+        redovi: [
+          ['Addiko', '2,5 % + 2,50 €', '5,00 €'],
+          ['Agram', 'MBNet 0,15 % + 1,20 €, ostali 0,15 % + 2,50 €', '1,35 ili 2,65 €'],
+          ['BKS', '2 %, najmanje 2,20 €', '2,20 €'],
+          ['Erste', 'MBNet 2 % + 0,93 €, ostali 2,5 % + 1,19 €', '2,93 ili 3,69 €'],
+          ['HPB', '2 % + 1,19 €', '3,19 €'],
+          ['Imex', '2 %, najmanje 1,59 €', '2,00 €'],
+          ['Istarska kreditna banka', 'MBNet 1 % + 1,19 €, ostali 2 % + 1,99 €', '2,19 ili 3,99 €'],
+          ['Karlovačka', '2 % + 1,59 €', '3,59 €'],
+          ['KentBank', 'MBNet 1 %, najmanje 1,40 € (prva 3 u mjesecu besplatna), ostali 1 %, najmanje 2 €', '1,40 ili 2,00 €'],
+          ['Kovanica', 'MBNet 0,15 % + 2,25 €, ostali 0,15 % + 3 €', '2,40 ili 3,15 €'],
+          ['OTP', '2,5 %, najmanje 3,32 €', '3,32 €'],
+          ['Partner', 'MBNet besplatno, ostali 1 % + 1,99 €', '0 ili 2,99 €'],
+          ['PBZ', '2,5 % + 1,13 €', '3,63 €'],
+          ['Podravska', 'MBNet besplatno, ostali 2 % + 2,65 €', '0 ili 4,65 €'],
+          ['Raiffeisen', '1,5 %, najmanje 4 €', '4,00 €'],
+          ['Samoborska', '0,4 % + 1,59 €', '1,99 €'],
+          ['Slatinska', '0,25 % + 1,06 €', '1,31 €'],
+          ['Zagrebačka', '2,5 % + 1,19 €', '3,69 €']
+        ],
+        veze: [
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5758',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6035',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6011',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5901',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5879',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5785',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5850',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6239',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5765',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6122',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6180',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6030',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6101',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5938',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6208',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6160',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=6110',
+          'https://www.hnb.hr/o/delegate/get-fid?fid_id=5759'
+        ],
+        logo: ['/assets/banke/addiko.webp', '/assets/banke/agram.webp', '/assets/banke/bks.svg', '/assets/banke/erste.svg', '/assets/banke/hpb.svg', '/assets/banke/imex.webp', '/assets/banke/istarska.webp', '/assets/banke/karlovacka.svg', '/assets/banke/kentbank.svg', '/assets/banke/kovanica.webp', '/assets/banke/otp.webp', '/assets/banke/partner.webp', '/assets/banke/pbz.svg', '/assets/banke/podravska.svg', '/assets/banke/raiffeisen.svg', '/assets/banke/samoborska.webp', '/assets/banke/slatinska.svg', '/assets/banke/zagrebacka.svg'] },
+      { t: 'p', x: 'MBNet je mreža bankomata koju dijeli više banaka. Neke banke unutar nje naplaćuju manje, a Podravska i Partner banka ne naplaćuju ništa. KentBank u MBNetu ne naplaćuje prva tri podizanja u mjesecu.' },
+      { t: 'h', x: 'Kako zatražiti besplatni račun' },
+      { t: 'p', x: 'Paket ne dobivaš automatski, moraš ga zatražiti. U pravilu se ugovara u poslovnici, uz osobnu iskaznicu. Ako ti plaća ili mirovina još ne stiže u tu banku, može tražiti i dokaz o primanju. Kad paket uzimaš na računu koji već imaš, IBAN ostaje isti.' },
+      { t: 'p', x: 'Banka ima deset radnih dana da ti omogući paket ili odbije zahtjev. Ne smije ga uvjetovati ugovaranjem dodatnih usluga. U Hrvatskoj možeš imati samo jedan takav račun, pa te banka može odbiti ako ga već imaš drugdje.' },
+      { t: 'p', x: 'Ako ti redovita primanja ne stižu tri mjeseca zaredom, banka može početi naplaćivati naknade. O tome te mora obavijestiti najmanje 15 dana prije.' },
+      { t: 'h', x: 'Ako imaš kredit ili minus' },
+      { t: 'p', x: 'Kamata na kredit može ovisiti o paketu usluga koji sada koristiš. Prije promjene pitaj banku hoće li ti se kamata promijeniti i zatraži pisani odgovor. Kod stambenog kredita i malo viša kamata može pojesti cijelu uštedu na naknadama.' },
+      { t: 'v', x: 'Kome se besplatni račun stvarno isplati', clanak: 'besplatni-bankovni-racun-2026' },
+      { t: 'p', x: 'Minus na tekućem računu nije dio besplatnog paketa i ugovara se posebno. Banka ti ga na zahtjev mora ugovoriti i na ovom računu ako ispunjavaš uvjete za kredit, a efektivna kamatna stopa ne smije biti viša nego na njezinim drugim računima. Ako minus već koristiš, prije promjene dogovori što će biti s njim.' },
+      { t: 'p', x: 'Provjeri i gubiš li prelaskom osiguranje, kreditnu karticu ili plaćanje na rate iz sadašnjeg paketa.' },
+      { t: 'h', x: 'Prije potpisa' },
+      { t: 'p', x: 'Banke mijenjaju cjenike tijekom godine. Zatraži važeći Informativni dokument o naknadama, koji ti banka mora dati prije ugovaranja, i u njemu provjeri cijenu aplikacije, online naloga i podizanja gotovine.' },
+    ],
+    izvori: [
+      { n: 'Zakon o usporedivosti naknada, izmjene, NN 105/2025', u: 'https://narodne-novine.nn.hr/clanci/sluzbeni/2025_07_105_1476.html', d: 'članci 27.a do 27.e, dva podizanja vrijede od 1. 1. 2027.', l: 'hr' },
+      { n: 'HNB: Informativni dokumenti o naknadama, sve banke', u: 'https://www.hnb.hr/temeljne-funkcije/platni-promet/usporedba-naknada/prikaz-1', d: 'provjereno 29. 12. 2026.', l: 'hr' },
+      { n: 'Ministarstvo financija: pitanja i odgovori o paketu besplatnih usluga', u: 'https://mfin.gov.hr/UserDocsImages/dokumenti/fin-sustav/2026%20Pitanja%20i%20odgovori.pdf', d: 'veljača 2026.', l: 'hr' },
+      { n: 'Bug.hr: kako banke provode paket besplatnih usluga', u: 'https://www.bug.hr/zakonodavstvo/kako-banke-u-praksi-provode-vladin-paket-besplatnih-bankarskih-usluga-gradjanima-56503', d: 'minus se ugovara posebno', l: 'hr' },
+      { n: 'Raiffeisen: promjene naknada od 1. 1. 2027.', u: 'https://www.rba.hr/content/dam/rbi/retail/eu/hr/dokumentacija/gradani/najave/najava-promjena-naknada-i-opcih-uvjeta/2027-01-01-najava-promjena-op%C4%87ih-uvjeta-i-naknada.pdf.coredownload.inline.pdf', d: 'dva besplatna podizanja i Euronet', l: 'hr' },
+      { n: 'Erste banka: naknade od 1. 3. 2027.', u: 'https://cdn.erstegroup.com/content/dam/hr/ebc/www_erstebank_hr/misc/opci-uvjeti-poslovanja/gradjani/izmjene-u-najavi/izvadak-iz-odluke-o-naknadama-1-3-2027.pdf?forceDownload=1', d: 'mobilno bankarstvo 2 €', l: 'hr' },
+    ]
+  },
   'hrvatski-investicijski-racun-hir': {
     ctaNaslov: 'Što ćeš dobiti u videu?',
     ctaUvod: 'U videu prolazim sve ono što ovdje nisam stigao:',
@@ -5498,6 +5694,7 @@ const BLOG_TEKST = {
       { t: 'h', x: 'Koje su moguće zamke besplatnog računa?' },
       { t: 'p', x: 'Tu treba biti oprezan. Ako imaš kredit s akcijskom kamatnom stopom, prelaskom na osnovni račun možeš izgubiti pravo na tu akciju. Kod stambenog kredita razlika u godišnjoj kamati zna biti i deset puta veća od uštede na računu.' },
       { t: 'p', x: 'Ima još “caka”. Banka odlučuje nudi li ti besplatno samo internetsko ili i mobilno bankarstvo. Neke naplaćuju podizanje gotovine u poslovnici. Možeš izgubiti i dodatne pogodnosti iz starog paketa, poput besplatnih naloga i raznih osiguranja. Detalji se razlikuju od banke do banke.' },
+      { t: 'v', x: 'Usporedba besplatnih računa u 18 banaka', clanak: 'besplatni-racun-usporedba-banaka', sidro: 'sto-nudi-koja-banka' },
       { t: 'h', x: 'Kako odlučiti je li besplatni račun za tebe?' },
       { t: 'p', x: 'Ako nemaš kredit, ne koristiš kreditne kartice, rate ni dozvoljeni minus, odluka je laka i odi u banku što prije. Ako imaš kredit, posebno onaj s akcijskom kamatom, prvo nazovi banku i provjeri kako prelazak utječe na tvoje uvjete.' },
       { t: 'p', x: 'Zanimljivo je i da jedna hrvatska banka besplatni račun ima u ponudi već deset godina, davno prije nego što je država na to obvezala ostale.' }
@@ -5757,6 +5954,10 @@ const BLOG_VEZE = {
     { a: 'pok:krediti', tip: 'Pokazatelj', n: 'Kamatne stope', o: 'Usporedi ponudu banke s prosjekom tržišta, po EKS-u.' },
     { a: 'calc:kredit', tip: 'Kalkulator', n: 'Izračun kredita', o: 'Koliko te stvarno košta koji desetak eura viša stopa.' }
   ],
+  'besplatni-racun-usporedba-banaka': [
+    { a: 'pok:krediti', tip: 'Pokazatelj', n: 'Kamatne stope', o: 'Usporedi ponudu banke s prosjekom tržišta, po EKS-u.' },
+    { a: 'calc:kredit', tip: 'Kalkulator', n: 'Izračun kredita', o: 'Koliko te stvarno košta koji desetak eura viša stopa.' }
+  ],
   'drugi-mirovinski-stup-fond': [
     { a: 'pok:mirovine', tip: 'Pokazatelj', n: 'Mirovinski sustav', o: 'Prosječne mirovine, broj korisnika i omjer prema plaći.' },
     { a: 'calc:placa', tip: 'Kalkulator', n: 'Obračun plaće', o: 'Vidi koliko ti od bruta odlazi u prvi i drugi stup.' }
@@ -5782,6 +5983,11 @@ const BLOG_VEZE = {
 // redom: { t } je obican tekst, { t, clanak: '<slug>' } je poveznica na drugi
 // blog clanak (slug mora postojati u OBJAVE - provjerava check-meta-sync.js).
 const BLOG_NAPOMENE = {
+  'besplatni-bankovni-racun-2026': [
+    { t: 'Novo za 2027.: ' },
+    { t: 'pogledaj što nudi koja banka', clanak: 'besplatni-racun-usporedba-banaka', sidro: 'sto-nudi-koja-banka' },
+    { t: '.' }
+  ],
   '50-eura-mjesecno-u-etf': [
     { t: 'Dugogodišnji sam zaposlenik InterCapitala i trenutačno Growth Strategist u Geniusu. Ova objava i projekt nisu plaćeni oglas ni suradnja. Od aktivacije putem promo koda nemam nikakvu naknadu, on služi za nagrađivanje gledatelja i praćenje uspješnosti pojedinog videa.' }
   ],
@@ -5793,6 +5999,10 @@ const BLOG_NAPOMENE = {
 };
 
 const OBJAVE = [
+  { slika: '/assets/besplatni-racun-usporedba-banaka.webp', kat: 'Kartice', datum: '29. prosinca 2026.', slug: 'besplatni-racun-usporedba-banaka',
+    naslov: 'Besplatni račun u banci: što nudi koja banka u 2027.',
+    opis: 'Usporedba besplatnih računa u 18 banaka: cijena mobilne aplikacije, gotovina, online nalozi i dva besplatna podizanja na bankomatu druge banke.',
+    istaknuto: 'Vođenje računa je svugdje besplatno. Razlika je u mobilnoj aplikaciji, gotovini na šalteru i cijeni naloga.' },
   { yt: 'mbJM0CgcFR0', kat: 'Investiranje', datum: '19. prosinca 2026.', slug: 'hrvatski-investicijski-racun-hir',
     naslov: 'Hrvatski investicijski račun je potvrđen: evo svih detalja',
     opis: 'Sabor je izglasao zakon o HIR-u: unutar računa nema hrvatskog poreza na dividende, kamate ni zaradu od prodaje. Prvi računi tek početkom drugog kvartala 2027.',
@@ -5878,6 +6088,12 @@ const OBJAVE = [
     opis: 'Od 1. siječnja 2026. banke u Hrvatskoj moraju svima s redovitim primanjima ponuditi besplatni osnovni račun, bez naknade za otvaranje, vođenje i osnovno bankarstvo.',
     istaknuto: 'Ušteda je 50 do 100 € godišnje, ali s akcijskom kamatom na kreditu možeš izgubiti deset puta više.' }
 ];
+
+// Slika objave: vlastita (polje slika) > YouTube sličica > opća slika portala.
+// Objava bez polja yt nema video: nema poveznice na YouTube ni youtu.be/undefined.
+const slikaObjave = (o, velicina) => o.slika || (o.yt ? 'https://i.ytimg.com/vi/' + o.yt + '/' + velicina + '.jpg' : '/assets/og-image.jpg');
+const ytPoveznica = (o) => (o.yt ? 'https://youtu.be/' + o.yt : '');
+const adresaClanka = (slug, sidro) => '/blog/' + slug + (sidro ? '#' + sidro : '');
 
 // Fallback / zadnje poznate vrijednosti. Zamjenjuju se podacima s API-ja u loadMarket().
 const TRZISTE = [
@@ -6702,6 +6918,7 @@ const META_POK = {
 
 const META_BLOG_INDEX = { title: 'Blog i video sadržaj o osobnim financijama' + SUFIKS, desc: 'Članci i video sadržaj o plaćama, kreditima, ulaganju, mirovinama i financijskim navikama u Hrvatskoj, napisani jasno i bez financijskog žargona.' };
 const META_BLOG_DESC = {
+  'besplatni-racun-usporedba-banaka': 'Usporedba besplatnih računa u 18 banaka: cijena mobilne aplikacije, gotovina, online nalozi i dva besplatna podizanja na bankomatu druge banke.',
   'hrvatski-investicijski-racun-hir': 'Sabor je izglasao zakon o HIR-u: unutar računa nema hrvatskog poreza na dividende, kamate ni zaradu od prodaje. Prvi računi tek početkom drugog kvartala 2027.',
   'tko-je-bio-warren-buffett': 'Warren Buffett umro je s 96 godina. Kako je izgradio Berkshire Hathaway, koje je greške priznao i što je savjetovao običnim ulagačima?',
   'novi-zakon-potrosacki-krediti-2026': 'Novi Zakon o potrošačkim kreditima od 20. studenoga 2026.: što se stvarno mijenja za rate, oglase i prava potrošača, a što ostaje isto.',
@@ -6878,7 +7095,7 @@ class Component extends DCLogic {
     if (typeof window !== 'undefined' && window.location && window.location.pathname !== '/') {
       const init = this._stateFromPath(window.location.pathname);
       if (init.tab !== 'home') {
-        this.setState(init, () => this._syncUrl());
+        this.setState(init, () => { this._syncUrl(); if (init.blogOpen) this.skociNaSidro(this._sidroIzAdrese()); });
       } else {
         // Nepoznata/uklonjena ruta: _stateFromPath je pao na default (home),
         // pa URL prepišemo na "/" da ne ostane strana adresa u adresnoj traci
@@ -6903,7 +7120,8 @@ class Component extends DCLogic {
     // mjesto koje radi pushState je _syncUrl (nize), i ono to radi ISKLJUCIVO
     // kad se pathname promijeni (window.location.pathname !== path), pa svaki
     // zapis povijesti koji ova aplikacija stvori ima pathname razlicit od
-    // prethodnog. Stranica ne koristi ni query string ni hash za stanje.
+    // prethodnog. Query string se za stanje ne koristi; hash koristi samo blog
+    // (sidro na podnaslov), pa je ključ pathname + hash.
     // Polja koja NE mijenjaju pathname (npr. gMode kod kamate) nikad ne stvore
     // zaseban zapis povijesti pa nemaju ni sto "vratiti" na popstate.
     this._scrollMem = {};
@@ -6918,14 +7136,18 @@ class Component extends DCLogic {
       if (this._scrollMemTimer) return;
       this._scrollMemTimer = setTimeout(() => {
         this._scrollMemTimer = null;
-        this._scrollMem[window.location.pathname] = window.scrollY;
+        this._zapamtiSkrol();
       }, 100);
     };
     window.addEventListener('scroll', this._onScrollMem, { passive: true });
     // Callback (_syncUrl) je nuzan i ovdje, ne samo na go()/goCalc() pozivima -
     // inace title/meta/canonical ostaju sa stranice koju je korisnik napustio
     // nakon pritiska na "natrag"/"naprijed" u pregledniku.
+    // Čim korisnik sam dodirne stranicu, odgođeni skokovi na sidro prestaju.
+    this._prekiniSidro = () => { this._sidroBroj = (this._sidroBroj || 0) + 1; };
+    ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach((e) => window.addEventListener(e, this._prekiniSidro, { passive: true }));
     this._onPopState = () => {
+      this._prekiniSidro();
       // menuOpen: false - _stateFromPath ni u jednoj grani ne gasi mobilni
       // meni (za razliku od go()/goCalc()/blogVeza()/applyStopa()), pa je
       // ostajao otvoren nakon Natrag/Naprijed dok se ruta ispod njega mijenjala.
@@ -6935,7 +7157,7 @@ class Component extends DCLogic {
         // trenutku vec prikazuje novu stranicu (React garancija za setState
         // callback), pa je document.documentElement.scrollHeight ispravan za
         // novu stranicu, ne za staru koju je korisnik napustio.
-        const saved = this._scrollMem[window.location.pathname];
+        const saved = this._scrollMem[window.location.pathname + window.location.hash];
         const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
         // Bez zapamcene pozicije (npr. prvi posjet toj ruti u ovoj sesiji, ili
         // osvjezavanje stranice - _scrollMem je u memoriji, gubi se na reload)
@@ -6945,6 +7167,7 @@ class Component extends DCLogic {
         // (preveliku) vrijednost preglednik sam tiho zakvaci na dno - Math.min
         // to radi eksplicitno, umjesto da se oslanjamo na to tiho ponasanje.
         window.scrollTo(0, typeof saved === 'number' ? Math.min(saved, max) : 0);
+        if (typeof saved !== 'number' && this.state.blogOpen) this.skociNaSidro(this._sidroIzAdrese());
       });
       // resetHScroll() OSTAJE: horizontalne cip-trake/tablice se i dalje moraju
       // resetirati na popstate, to je odvojeno od vertikalnog skrola stranice i
@@ -7165,6 +7388,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     window.removeEventListener('resize', this._onResize);
     if (this._onPopState) window.removeEventListener('popstate', this._onPopState);
+    if (this._prekiniSidro) ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach((e) => window.removeEventListener(e, this._prekiniSidro));
     if (this._onScrollMem) window.removeEventListener('scroll', this._onScrollMem);
     clearTimeout(this._scrollMemTimer);
     if (window.visualViewport && this._onVVResize) {
@@ -7316,12 +7540,51 @@ class Component extends DCLogic {
     if (parts[0] === 'kontakt') return { tab: 'kontakt', blogOpen: null };
     return { tab: 'home', blogOpen: null };
   }
-  _syncUrl() {
+  _zapamtiSkrol() {
+    if (this._scrollMem) this._scrollMem[window.location.pathname + window.location.hash] = window.scrollY;
+  }
+  _sidroIzAdrese() {
+    try { return decodeURIComponent(window.location.hash.slice(1)); } catch (e) { return ''; }
+  }
+  // Skok na podnaslov (#id) tako da ga ljepljivo zaglavlje ne prekrije. Ponavlja se
+  // nakratko jer se članak crta tek nakon hidracije, ulazna animacija ga pomiče i
+  // font stiže naknadno. NOTES.md §3: bez scrollIntoView.
+  skociNaSidro(id) {
+    if (typeof window === 'undefined' || !id) return;
+    const broj = this._sidroBroj = (this._sidroBroj || 0) + 1;
+    const skok = () => {
+      if (broj !== this._sidroBroj) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      const zaglavlje = document.querySelector('header');
+      const odmak = (zaglavlje ? zaglavlje.getBoundingClientRect().height : 0) + 16;
+      // offsetTop, ne getBoundingClientRect: ulazna animacija članka (onFade) pomiče
+      // ga za 14px pa bi izmjereni položaj bio pogrešan dok traje.
+      let y = 0;
+      for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+      window.scrollTo(0, Math.max(0, y - odmak));
+    };
+    [0, 150, 600, 1200].forEach((ms) => setTimeout(skok, ms));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(skok, 0));
+  }
+  // Poveznica na članak unutar portala (blok v, napomena), s neobaveznim sidrom.
+  otvoriClanakSlug(slug, sidro) {
+    return () => {
+      const drugi = this.state.blogOpen !== slug;
+      this._zapamtiSkrol();
+      this.setState({ tab: 'blog', blogOpen: slug, menuOpen: false }, () => { this._syncUrl(sidro); if (sidro) this.skociNaSidro(sidro); });
+      if (typeof window !== 'undefined' && (drugi || !sidro)) { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }
+      this.resetHScroll();
+    };
+  }
+  _syncUrl(sidro) {
     if (typeof window === 'undefined' || !window.history) return;
     const path = this._pathFor(this.state);
     // try/catch: preglednici odbijaju pushState na file:// URL-ove (npr. lokalno
     // otvorena kopija za pregled) - u tom slucaju samo se ne mijenja URL prikaza.
-    if (window.location.pathname !== path) { try { window.history.pushState({}, '', path); } catch (e) {} }
+    if (window.location.pathname !== path || (sidro && this._sidroIzAdrese() !== sidro)) {
+      try { window.history.pushState({}, '', sidro ? path + '#' + sidro : path); } catch (e) {}
+    }
     this._applyMeta(path);
   }
   // document.title + meta tagovi (description, og:*, twitter:*) i canonical,
@@ -8777,7 +9040,9 @@ class Component extends DCLogic {
     const cSlug = s.blogOpen;
     const cMeta = OBJAVE.filter((o) => o.slug === cSlug)[0] || null;
     const cTekst = cSlug ? BLOG_TEKST[cSlug] : null;
-    const cRijeci = cTekst ? cTekst.blocks.reduce((a, b) => a + b.x.split(/\s+/).length, 0) : 0;
+    // Tablica (blok t) nema x: za vrijeme čitanja broje se njezina zaglavlja i ćelije.
+    const tekstBloka = (b) => (typeof b.x === 'string' ? b.x : (b.stupci || []).concat(...(b.redovi || [])).join(' '));
+    const cRijeci = cTekst ? cTekst.blocks.reduce((a, b) => a + tekstBloka(b).split(/\s+/).length, 0) : 0;
     // Neobavezno polje izvori u BLOG_TEKST: [{ n, u, d, l }] (naziv, https URL, sitna oznaka,
     // jezik). l: 'hr' = izvor je na hrvatskom; bez l izvor se smatra engleskim, pa
     // članci napisani prije ove oznake ostaju netaknuti.
@@ -8796,19 +9061,35 @@ class Component extends DCLogic {
       naslov: cMeta.naslov, kat: cMeta.kat, datum: cMeta.datum, istaknuto: cMeta.istaknuto,
       vrstaLabel: (cMeta.vrsta === 'blog' || !cMeta.yt) ? 'Blog' : 'Video',
       imaCta: !!(cTekst.ctaNaslov && cMeta.yt && cMeta.vrsta !== 'blog'),
-      thumb: 'https://i.ytimg.com/vi/' + cMeta.yt + '/hqdefault.jpg',
-      hero: [{ src: 'https://i.ytimg.com/vi/' + cMeta.yt + '/maxresdefault.jpg', alt: cMeta.naslov }],
-      href: 'https://youtu.be/' + cMeta.yt,
+      thumb: slikaObjave(cMeta, 'hqdefault'),
+      hero: [{ src: slikaObjave(cMeta, 'maxresdefault'), alt: cMeta.naslov }],
+      href: ytPoveznica(cMeta),
       citanje: Math.max(2, Math.round(cRijeci / 200)) + ' min čitanja',
-      blocks: cTekst.blocks.map((b, i) => ({
-        x: b.x, isH: b.t === 'h', isP: b.t === 'p', isLi: b.t === 'li', key: i
-      })),
+      blocks: cTekst.blocks.map((b, i) => {
+        const blok = { x: b.x || '', id: b.id || undefined, isH: b.t === 'h', isH3: b.t === 'h3', isP: b.t === 'p', isLi: b.t === 'li', isV: b.t === 'v', isT: b.t === 't', key: i };
+        if (blok.isV) {
+          blok.href = adresaClanka(b.clanak, b.sidro);
+          blok.otvori = this.lnk(this.otvoriClanakSlug(b.clanak, b.sidro));
+        }
+        if (blok.isT) {
+          blok.minW = (170 + (b.stupci.length - 1) * 112) + 'px';
+          blok.stupci = b.stupci.map((x) => ({ x: x }));
+          blok.redovi = b.redovi.map((red, j) => {
+            const veza = (b.veze || [])[j] || '';
+            const jeLink = veza.indexOf('https://') === 0;
+            if (veza && !jeLink) console.error('Blog tablica: veza odbijena, mora počinjati s https://: ' + cSlug + ' / ' + red[0]);
+            const logo = (b.logo || [])[j] || '';
+            return { ime: red[0], celije: red.slice(1).map((x) => ({ x: x })), jeLink: jeLink, nijeLink: !jeLink, href: jeLink ? veza : '', logo: logo, imaLogo: !!logo };
+          });
+        }
+        return blok;
+      }),
       veze: (BLOG_VEZE[cSlug] || []).filter((v) => v.a !== 'proj').map((v) => { const jeLink = this.blogVezaJeLink(v.a); return { tip: v.tip, n: v.n, o: v.o, jeLink: jeLink, nijeLink: !jeLink, href: jeLink ? this.hrefFor(this.blogVezaPatch(v.a)) : '', go: jeLink ? this.lnk(this.blogVeza(v.a)) : this.blogVeza(v.a) }; }),
       imaVeze: (BLOG_VEZE[cSlug] || []).filter((v) => v.a !== 'proj').length > 0,
       projLink: (() => { const p = (BLOG_VEZE[cSlug] || []).find((v) => v.a === 'proj'); return p ? { tip: p.tip, n: p.n, o: p.o, href: this.hrefFor(this.blogVezaPatch(p.a)), go: this.lnk(this.blogVeza(p.a)) } : null; })(),
       imaProjLink: (BLOG_VEZE[cSlug] || []).some((v) => v.a === 'proj'),
       napomena: (BLOG_NAPOMENE[cSlug] || []).map((p) => p.clanak
-        ? { jeLink: true, nijeLink: false, x: p.t, href: '/blog/' + p.clanak, otvori: this.lnk(() => { this.setState({ blogOpen: p.clanak }, () => this._syncUrl()); if (typeof window !== 'undefined') { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } }) }
+        ? { jeLink: true, nijeLink: false, x: p.t, href: adresaClanka(p.clanak, p.sidro), otvori: this.lnk(this.otvoriClanakSlug(p.clanak, p.sidro)) }
         : { jeLink: false, nijeLink: true, x: p.t, href: '', otvori: null }),
       imaNapomenu: !!BLOG_NAPOMENE[cSlug],
       promoIstaknuto: cSlug === '50-eura-mjesecno-u-etf'
@@ -8816,7 +9097,7 @@ class Component extends DCLogic {
         : '',
       imaPromoIstaknuto: cSlug === '50-eura-mjesecno-u-etf',
       ctaNaslov: cTekst.ctaNaslov, ctaUvod: cTekst.ctaUvod, ctaZakljucak: cTekst.ctaZakljucak, imaZakljucak: !!cTekst.ctaZakljucak,
-      ctaTocke: cTekst.ctaTocke.map((x) => ({ x: x })),
+      ctaTocke: (cTekst.ctaTocke || []).map((x) => ({ x: x })),
       izvori: cIzvori, imaIzvore: cIzvori.length > 0,
       izvoriNapomena: cIzvoriNapomena, imaIzvoriNapomenu: cIzvoriNapomena !== '',
       // Razmak ispod naslova "Izvori": 4px kad je napomena pod njim (ona nosi
@@ -8824,13 +9105,15 @@ class Component extends DCLogic {
       izvoriNaslovMb: cIzvoriNapomena ? '4px' : '14px',
       slicni: OBJAVE.filter((o) => o.slug !== cSlug && o.kat === cMeta.kat).concat(OBJAVE.filter((o) => o.slug !== cSlug && o.kat !== cMeta.kat)).slice(0, 3).map((o) => ({
         naslov: o.naslov, kat: o.kat, datum: o.datum,
-        thumb: 'https://i.ytimg.com/vi/' + o.yt + '/hqdefault.jpg',
+        thumb: slikaObjave(o, 'hqdefault'),
         href: '/blog/' + o.slug,
         otvori: this.lnk(() => { this.setState({ blogOpen: o.slug }, () => this._syncUrl()); if (typeof window !== 'undefined') { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } }),
       }))
     };
 
     // ── META PO KALKULATORU + TABLICA GRADOVA ────────────────
+    // Istaknuti video na početnoj: prva objava koja ima video.
+    const prviVideo = OBJAVE.find((o) => o.yt) || OBJAVE[0];
     const metaKljuc = s.calcTab === 'kamata' && s.gMode !== 'rast' ? 'kamata-' + s.gMode : s.calcTab;
     const cm = CALC_META[metaKljuc] || CALC_META[s.calcTab] || CALC_META.placa;
     const olaksicaTxt = '';
@@ -9761,10 +10044,10 @@ class Component extends DCLogic {
       tema: { suradnja: chip(s.c.tema === 'suradnja'), radionica: chip(s.c.tema === 'radionica'), sponzorstvo: chip(s.c.tema === 'sponzorstvo'), mediji: chip(s.c.tema === 'mediji'), pitanje: chip(s.c.tema === 'pitanje') },
       isDark: s.dark, isLight: !s.dark,
       ytSubs: nf(0).format(s.ytShown || 0),
-      // Hero na početnoj (naslov, opis, thumb, poveznica) čita OBJAVE[0]; nema
-      // ručno upisane kopije koju treba ažurirati (fix f2d77f4).
-      najVideo: Object.assign({}, OBJAVE[0], { thumb: 'https://i.ytimg.com/vi/' + OBJAVE[0].yt + '/hqdefault.jpg', href: 'https://youtu.be/' + OBJAVE[0].yt, clanakHref: '/blog/' + OBJAVE[0].slug }),
-      otvoriNajVideo: this.lnk(() => { this.setState({ tab: 'blog', blogOpen: OBJAVE[0].slug }, () => this._syncUrl()); if (typeof window !== 'undefined') { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } }),
+      // Video na početnoj (naslov, opis, thumb, poveznica) čita prvu objavu s yt;
+      // nema ručno upisane kopije koju treba ažurirati (fix f2d77f4).
+      najVideo: Object.assign({}, prviVideo, { thumb: slikaObjave(prviVideo, 'hqdefault'), href: ytPoveznica(prviVideo), clanakHref: '/blog/' + prviVideo.slug }),
+      otvoriNajVideo: this.lnk(() => { this.setState({ tab: 'blog', blogOpen: prviVideo.slug }, () => this._syncUrl()); if (typeof window !== 'undefined') { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } }),
       socialRef: this._socialRef, ytInfoOpen: s.ytInfoOpen,
       ytUtrka: (() => {
         const t = this.ytTarget();
@@ -10761,8 +11044,8 @@ class Component extends DCLogic {
         const otvoriClanak = () => { this.setState({ blogOpen: o.slug }, () => this._syncUrl()); if (typeof window !== 'undefined') { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } };
         return Object.assign({}, o, {
           vrstaLabel: vrstaOd(o), jeVideo: vrstaOd(o) === 'Video',
-          thumb: o.slika || 'https://i.ytimg.com/vi/' + o.yt + '/hqdefault.jpg',
-          href: 'https://youtu.be/' + o.yt,
+          thumb: slikaObjave(o, 'hqdefault'),
+          href: ytPoveznica(o),
           // clanakHref: koristi POSTOJECI o.slug - pravi href za overlay <a>
           // na kartici, da Cmd/middle-click i "kopiraj adresu" rade.
           clanakHref: '/blog/' + o.slug,
