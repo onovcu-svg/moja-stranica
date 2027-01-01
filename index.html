@@ -132,6 +132,9 @@
     .on-tbl th, .on-tbl td { padding: 10px; }
     .on-tbl-ime { min-width: 0; width: 140px; }
     .on-tbl-logo, .on-tbl-logo img { height: 18px; }
+    .on-tbl-uska th, .on-tbl-uska td { padding: 9px 8px; }
+    .on-tbl-uska td { white-space: nowrap; }
+    .on-tbl-uska .on-tbl-ime { width: auto; }
   }
   input[type="range"] { -webkit-appearance: none; appearance: none; height: 3px; background: var(--line2); border-radius: 3px; outline: none; }
   input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #FFF; cursor: grab; border: none; box-shadow: 0 1px 4px rgba(0,0,0,.3), 0 0 0 1px rgba(0,0,0,.08); }
@@ -2966,7 +2969,7 @@
                 <p style="font-weight:300;font-size:16.5px;line-height:1.72;margin:0 0 16px;text-wrap:pretty"><a href="{{ b.href }}" sc-camel-on-click="{{ b.otvori }}" style="color:var(--acc);text-decoration:underline;text-underline-offset:2px;cursor:pointer">{{ b.x }}</a></p>
               </sc-if>
               <sc-if value="{{ b.isT }}">
-                <div class="on-tbl" data-hscroll tabindex="0" role="region" aria-label="Tablica">
+                <div class="{{ b.razred }}" data-hscroll tabindex="0" role="region" aria-label="Tablica">
                   <sc-raw-table style="min-width:{{ b.minW }}">
                     <sc-raw-thead>
                       <sc-raw-tr>
@@ -5320,6 +5323,81 @@ const satiTxt = (min) => {
 // Puni tekstovi blogova, po slugu. Zadnji odjeljak svakog teksta ("Pogledaj ... u videu")
 // izdvojen je u ctaNaslov / ctaUvod / ctaTocke i prikazuje se kao poziv na video.
 const BLOG_TEKST = {
+  'sto-se-mijenja-od-1-sijecnja-2027': {
+    ctaNaslov: "Što ćeš dobiti u videu",
+    ctaUvod: "U videu prolazim promjene koje najviše utječu na tvoj novac i pokazujem ih na primjerima.",
+    ctaTocke: ["Koliko više dobivaju umirovljenici, na primjer s mirovinom od 900 €", "Zašto je paušalistu važna granica od 40.000 €", "Kako do dva besplatna podizanja na bankomatu druge banke", "Što se godinama ne mijenja, a možda je vrijeme"],
+    ctaZakljucak: "Pogledaj video, a članak spremi za rokove i iznose.",
+    blocks: [
+      { t: 'p', x: "Od 1. siječnja 2027. većina umirovljenika više ne plaća porez na mirovinu, minimalna plaća raste na 1.130 € bruto, a paušalni obrti iznad 40.000 € prihoda plaćaju dvostruko ili trostruko veći porez. Raste i porez na nekretnine u više gradova, a uz besplatni račun dobivaš dva besplatna podizanja mjesečno na bankomatu druge banke." },
+      { t: 'p', x: "Tih pet promjena opisao sam detaljnije jer imaju najveći utjecaj na najveći broj ljudi. Ispod njih su ostale, kraće i po temama." },
+      { t: 't', uska: true, stupci: ["Promjena", "Dosad", "Od 1. siječnja"],
+        redovi: [
+          ["Porez na mirovine do otprilike 5.600 € mjesečno", "pola poreza", "bez poreza"],
+          ["Minimalna bruto plaća", "1.050 €", "1.130 €"],
+          ["Godišnji paušalni porez za prihod od 40.000 do 50.000 €", "900 €", "1.800 €"],
+          ["Godišnji paušalni porez za prihod od 50.000 do 60.000 €", "1.080 €", "3.240 €"],
+          ["Porez na nekretnine po kvadratu (na primjer u Zagrebu)", "5 €", "8 €"],
+          ["Dva podizanja gotovine mjesečno na bankomatu druge banke uz besplatni račun", "uz naknadu", "besplatno"]
+        ] },
+      { t: 'h', x: "Tko od siječnja ne plaća porez na mirovinu?" },
+      { t: 'p', x: "Svi s mirovinom do otprilike 5.600 € mjesečno, dakle gotovo svi. Umirovljenici su dosad plaćali pola poreza, a sada im se na taj dio mirovine ukida i ta polovica." },
+      { t: 'p', x: "Na primjer, umirovljenik iz Zagreba s 900 € mirovine dosad je plaćao 34,50 € mjesečno. Porez se računa samo na dio iznad 600 € (osobni odbitak). Od siječnja dobiva svih 900 €, što je 414 € više u godini dana. Tko ima do 600 €, porez nije plaćao ni dosad pa za njega nema razlike." },
+      { t: 'p', x: "Promjena se odnosi na oko 541.000 umirovljenika. Iznad 5.600 € porez se i dalje plaća, ali samo na dio iznad te granice. Takvih je zanemarivo malo: u travnju 2026. samo je pet mirovina bilo veće od 5.000 €." },
+      { t: 'h', x: "Koliko više plaćaju paušalni obrti?" },
+      { t: 'p', x: "Do 40.000 € prihoda godišnje porez ostaje isti, najviše 720 €. Iznad toga raste. U razredu od 40.000 do 50.000 € plaćat ćeš 1.800 € umjesto 900 €, a od 50.000 do 60.000 € čak 3.240 € umjesto 1.080 €. Razlog je što ti država u ta dva razreda priznaje manji dio prihoda kao trošak." },
+      { t: 'p', x: "Granica je oštra. S 40.000 € prihoda porez je 720 €, a s jednim eurom više 1.800 €. Ako si blizu, prati prihode tijekom cijele godine." },
+      { t: 'p', x: "Kome je obrt jedini posao, plaća i veće doprinose. Dosad je to bilo 290,98 € mjesečno bez obzira na prihod. Sada ovisi o tome koliko si naplatio prethodne godine: do 40.000 € plaćaš 316,24 €, do 50.000 € plaćaš 355,77 €, a do 60.000 € plaćaš 395,30 € mjesečno. Na primjer, s 45.000 € prihoda i u 2026. i u 2027. to je, zajedno s porezom, oko 1.680 € više godišnje. Tko tek otvara obrt, plaća najniži iznos." },
+      { t: 'p', x: "Ako uz obrt imaš i stalni posao, doprinosi se plaćaju jednom godišnje i do 40.000 € prihoda ostaju isti. U razredu do 50.000 € rastu s 1.312,50 na 2.625 €, a u najvišem s 1.575 na oko 2.957 €. Službena naredba s iznosima za 2027. još nije objavljena pa sam ih izračunao prema zakonu." },
+      { t: 'p', x: "Od 1. siječnja i paušalisti moraju izdavati eRačune kad rade za tvrtke, druge obrtnike ili javna tijela. PDF poslan mailom više nije dovoljan. Za račune građanima ništa se ne mijenja. Ako nisi u sustavu PDV-a, možeš koristiti besplatnu aplikaciju Porezne uprave, MIKROeRAČUN. U njoj do 20. u mjesecu prijavljuješ i što ti je naplaćeno mjesec prije." },
+      { t: 'h', x: "Kolika je minimalna plaća u 2027.?" },
+      { t: 'p', x: "Minimalna plaća raste s 1.050 na 1.130 € bruto. Na primjer, radnik bez djece u Zagrebu na račun dobiva 843,90 €, oko 45 € više nego prije. U drugim gradovima iznos je malo drukčiji jer ovisi o lokalnom porezu." },
+      { t: 'p', x: "Od 2022. minimalac je narastao 82 posto, a cijene otprilike za petinu (prosjek 2022. na prosjek 2026.) pa radnik na minimalcu danas može kupiti više nego tada. Istovremeno je počeo plaćati porez na dohodak. U 2022. ga na minimalac nije bilo, a sada u Zagrebu iznosi oko 73 € mjesečno." },
+      { t: 'h', x: "Gdje raste porez na nekretnine?" },
+      { t: 'p', x: "U Zagrebu raste s 5 na 8 € po kvadratu, što je najviše što zakon dopušta. Na primjer, za prazan stan od 50 kvadrata to je 400 € godišnje umjesto 250 €." },
+      { t: 'p', x: "Na 8 € podigli su ga i Labin i Novigrad u Istri, dosad 6,25 €. Trogir ide s 2 na 5 €, Kaštela s 0,60 na 5 €, a Varaždin i Osijek s 0,60 na 4 €. U Zadru je dosad bio 0,60 €, a sada je 5 € na Poluotoku, 3 € u ostatku grada na kopnu i 2 € na otocima. Ako tvoj grad nije među njima, provjeri njegovu odluku jer su iznos mogli mijenjati i drugi." },
+      { t: 'p', x: "Porez ne plaćaš na stan u kojem živiš ni na stan koji dugoročno iznajmljuješ barem 10 mjeseci godišnje. Gleda se stanje na 31. ožujka i do tada moraš prijaviti promjene. Sama prijava prebivališta nije dovoljan dokaz da ondje živiš." },
+      { t: 'h', x: "Kako do besplatnog podizanja na bankomatu druge banke?" },
+      { t: 'p', x: "Treba ti račun s paketom besplatnih usluga. Uz njega od 1. siječnja dvaput mjesečno besplatno podižeš novac na bankomatu bilo koje banke u Hrvatskoj. Bankomati koji ne pripadaju bankama, kakvih je puno u turističkim mjestima, nisu uključeni." },
+      { t: 'p', x: "Naknada za 100 € podignutih na tuđem bankomatu u većim bankama iznosi otprilike od 3 do 4 €, ovisno o banci i mreži bankomata. Ako to radiš dvaput mjesečno, godišnje uštediš otprilike između 70 i 96 €." },
+      { t: 'p', x: "Račun moraš zatražiti sam u banci u koju ti stiže plaća, mirovina ili stipendija. Ako ostaješ u istoj banci, zadržavaš IBAN. Prije toga provjeri jesu li ti kredit ili minus vezani uz paket koji sada imaš jer na kamati možeš izgubiti više nego što uštediš na naknadama." },
+      { t: 'v', x: "Besplatni bankovni račun: što je uključeno i koje su zamke", clanak: 'besplatni-bankovni-racun-2026' },
+      { t: 'v', x: "Usporedba besplatnih računa u 18 banaka", clanak: 'besplatni-racun-usporedba-banaka', sidro: 'sto-nudi-koja-banka' },
+      { t: 'h', x: "Koje su ostale promjene?" },
+      { t: 'h3', x: "Mirovine i branitelji" },
+      { t: 'p', x: "Umirovljenim vojnim i policijskim osobama, profesionalnim vatrogascima i kazališnim umjetnicima ukida se umanjenje mirovine. U prosjeku dobivaju oko 70, 155 i 180 € više mjesečno. Vatrogasci mogu u mirovinu s 30 godina staža ako su barem 20 proveli na vatrogasnim poslovima i dobiju rješenje glavnog vatrogasnog zapovjednika." },
+      { t: 'p', x: "Branitelji dobivaju dodatak uz mirovinu: 3 € mjesečno za svaki mjesec u borbenom i 0,50 € za svaki mjesec u neborbenom sektoru. Dodatak imaju i obitelji koje primaju obiteljsku mirovinu, a dragovoljci u prosincu dobivaju još 108 €. Participaciju ne plaćaju ratni vojni invalidi, branitelji s oštećenjem organizma od barem 30 posto ni obitelji poginulih i nestalih. Zahtjev za veću mirovinu ne treba. HZMO ima šest mjeseci da odredi nove iznose, a isplaćuju se unatrag od 1. siječnja." },
+      { t: 'p', x: "Žene u starosnu mirovinu odlaze sa 64 godine i 3 mjeseca uz barem 15 godina staža. Za prijevremenu trebaju 59 godina i 3 mjeseca te 34 godine i 3 mjeseca staža. Granice se i iduće godine pomiču za tri mjeseca." },
+      { t: 'h3', x: "Plaće i satnice" },
+      { t: 'p', x: "Minimalna satnica za studente i učenike raste sa 6,56 na 7,06 €. Za prekovremene sate, noć, nedjelju i blagdan je 10,59 €." },
+      { t: 'p', x: "Osnovica u državnim i javnim službama raste 3 posto od siječnja i još 1 posto od kolovoza. Od travnja se isplaćuje i 30 € mjesečno za prehranu, a od listopada 50 €." },
+      { t: 'p', x: "Nove stope poreza na dohodak, nižu i višu, od siječnja imaju Jastrebarsko i Kutina (21 i 31 posto), Vinkovci (21 i 30), Petrijanec, Oroslavje i Zemunik Donji (20 i 30) te Pićan (18 i 28)." },
+      { t: 'h3', x: "Obrti i tvrtke" },
+      { t: 'p', x: "Komorski doprinos za obrtnike pada s 11,40 na 9 € mjesečno. Obrtnik koji sa 65 godina ode u starosnu mirovinu može nastaviti raditi i primati mirovinu, a članovi kućanstva mogu pomagati u obiteljskom obrtu bez ugovora o radu. Tko naslijedi obrt za koji treba majstorski ispit, ima tri godine da ga položi uz odgovarajuću srednju školu. Poslovođa više ne treba za samoposlužne aparate, skladišta te sobe i apartmane bez hrane i pića. Među osnovne podatke o obrtu ulazi i e-adresa." },
+      { t: 'p', x: "Tvrtke mogu bez PDV-a dati poklone vrijedne do 100 € godišnje po osobi. Srednje i velike tvrtke za 2026. plaćaju dodatnih 50 posto poreza na dobit od prekomjernog povećanja marže." },
+      { t: 'h3', x: "Iznajmljivanje turistima" },
+      { t: 'p', x: "Najniži godišnji porez po krevetu raste sa 100 na 150 € u najrazvijenijim turističkim mjestima i sa 70 na 100 € u drugoj skupini mjesta. Najviši iznosi ostaju 300 i 200 €. Točan iznos određuju gradovi i općine do 1. ožujka." },
+      { t: 'p', x: "Tvrtke i obrtnici više ne mogu dobiti novo rješenje za sobe i apartmane u stambenim zgradama, a postojeći se moraju uskladiti u pet godina. Privatni iznajmljivači morat će ishoditi nova rješenja u roku od pet godina ako je staro izdano do kraja 2015., a inače deset. Rok počinje teći kad novi pravilnik stupi na snagu." },
+      { t: 'h3', x: "Djeca i kućanstvo" },
+      { t: 'p', x: "Potpora za novorođeno dijete raste sa 618 na 805 €. Mjerodavan je dan rođenja, a zahtjev predaješ u roku od šest mjeseci." },
+      { t: 'p', x: "Prava koja ovise o prihodu kućanstva od siječnja se utvrđuju prema Središnjem registru stanovništva. Ako primaš dječji doplatak ili imaš besplatno dopunsko osiguranje, u sustavu e-Građani provjeri tko ti je upisan u kućanstvo. Djeca su u njemu do prvog zaposlenja. Zaposlena djeca i druga rodbina ulaze samo ako predaš izjavu, a promjene prijavljuješ u roku od 10 radnih dana. Za besplatno dopunsko granica je 488,18 € mjesečno po članu ili 611,18 € ako živiš sam." },
+      { t: 'h3', x: "Štednja i ulaganje" },
+      { t: 'p', x: "Zakon o hrvatskom investicijskom računu (HIR) vrijedi od 1. siječnja, ali prvi se računi očekuju tek u drugom kvartalu." },
+      { t: 'v', x: "Hrvatski investicijski račun: uvjeti i porez", clanak: 'hrvatski-investicijski-racun-hir' },
+      { t: 'p', x: "Državni poticaj za stambenu štednju pada s 2,8 na 2,6 posto." },
+      { t: 'h', x: "Što stiže kasnije tijekom godine?" },
+      { t: 'li', x: "Do kraja siječnja: paušalisti predaju obrazac PO-SD za 2026. i plaćaju razliku poreza." },
+      { t: 'li', x: "1. ožujka: planirani početak naplate cestarine bez kućica preko ENC-a ili registrirane tablice." },
+      { t: 'li', x: "31. ožujka: istječu sadašnje mjere za cijene struje i plina." },
+      { t: 'li', x: "1. svibnja: na platformama za najam obvezan je registracijski broj smještaja." },
+      { t: 'li', x: "1. lipnja: kupnja na rate dulja od 50 dana kod trgovaca i teleoperatera postaje kredit." },
+      { t: 'li', x: "1. srpnja: povratna naknada od 10 centi i za plastiku koja nije PET, a od 1. listopada i za tetrapak te najmanju ambalažu, ispod 0,2 litre." },
+      { t: 'li', x: "10. srpnja: zajednička europska pravila za gotovinu. U Hrvatskoj tvrtke i obrtnici već sada ne smiju primiti 10.000 € ili više u gotovini." },
+      { t: 'h', x: "Što se ne mijenja, a tiče se tvoje plaće i mirovine?" },
+      { t: 'p', x: "Osobni odbitak treću godinu zaredom iznosi 600 €. Budući da plaće rastu, porez plaćaš na sve veći dio primanja, čak i ako tvoj grad nije podigao stopu. Hrvatska udruga poslodavaca predlaže 840 €. U Zagrebu bi to neto plaću povećalo za oko 55 € mjesečno, a lokalni bi proračuni, prema njihovoj procjeni, izgubili 500 do 700 milijuna eura godišnje." },
+      { t: 'p', x: "Isti ostaju i poticaji za treći mirovinski stup. Država ti dodaje najviše 99,54 € godišnje, jednako kao 2014., a za to trebaš uplatiti 663,61 €. Poslodavac ti bez poreza i doprinosa može uplatiti do 804 € godišnje, jednako kao 2010. Tada je to bilo 6,5 posto prosječne plaće, a danas je 3,1 posto." },
+    ]
+  },
   'besplatni-racun-usporedba-banaka': {
     blocks: [
       { t: 'p', x: 'Banke u Hrvatskoj od 1. siječnja 2026. moraju ponuditi račun s paketom besplatnih usluga svima koji na račun primaju plaću, mirovinu ili drugo redovito primanje. Od 1. siječnja 2027. uz takav račun idu i dva besplatna podizanja gotovine mjesečno na bankomatu druge banke.' },
@@ -5378,7 +5456,7 @@ const BLOG_TEKST = {
       { t: 'p', x: 'Taj iznos usporedi s cijenom paketa koji sada imaš. Ako su u njemu već uključeni nalozi i aplikacija, razlika može biti manja nego što se čini.' },
       { t: 'h', id: 'bankomati-drugih-banaka', x: 'Bankomati drugih banaka' },
       { t: 'p', x: 'Dva besplatna podizanja mjesečno imaš samo ako si ugovorio paket besplatnih usluga. Običan tekući račun nije dovoljan. Isto pravo imaju i osjetljive skupine s osnovnim računom.' },
-      { t: 'p', x: 'Pravo vrijedi na bankomatima svih drugih banaka u Hrvatskoj. Ne odnosi se na bankomate koje vode tvrtke koje nisu banke, primjerice Euronet, pa prije potvrde provjeri čiji je bankomat i prikazuje li naknadu na ekranu.' },
+      { t: 'p', x: 'Pravo vrijedi na bankomatima svih drugih banaka u Hrvatskoj. Ne odnosi se na bankomate koje vode tvrtke koje nisu banke, primjerice Euronet pa prije potvrde provjeri čiji je bankomat i prikazuje li naknadu na ekranu.' },
       { t: 'p', x: 'Od trećeg podizanja u mjesecu plaćaš redovnu naknadu svoje banke. Zadnji stupac pokazuje koliko je to za 100 eura.' },
       { t: 't', stupci: ['Banka', 'Naknada po podizanju', 'Za 100 €'],
         redovi: [
@@ -5425,7 +5503,7 @@ const BLOG_TEKST = {
       { t: 'p', x: 'MBNet je mreža bankomata koju dijeli više banaka. Neke banke unutar nje naplaćuju manje, a Podravska i Partner banka ne naplaćuju ništa. KentBank u MBNetu ne naplaćuje prva tri podizanja u mjesecu.' },
       { t: 'h', x: 'Kako zatražiti besplatni račun' },
       { t: 'p', x: 'Paket ne dobivaš automatski, moraš ga zatražiti. U pravilu se ugovara u poslovnici, uz osobnu iskaznicu. Ako ti plaća ili mirovina još ne stiže u tu banku, može tražiti i dokaz o primanju. Kad paket uzimaš na računu koji već imaš, IBAN ostaje isti.' },
-      { t: 'p', x: 'Banka ima deset radnih dana da ti omogući paket ili odbije zahtjev. Ne smije ga uvjetovati ugovaranjem dodatnih usluga. U Hrvatskoj možeš imati samo jedan takav račun, pa te banka može odbiti ako ga već imaš drugdje.' },
+      { t: 'p', x: 'Banka ima deset radnih dana da ti omogući paket ili odbije zahtjev. Ne smije ga uvjetovati ugovaranjem dodatnih usluga. U Hrvatskoj možeš imati samo jedan takav račun pa te banka može odbiti ako ga već imaš drugdje.' },
       { t: 'p', x: 'Ako ti redovita primanja ne stižu tri mjeseca zaredom, banka može početi naplaćivati naknade. O tome te mora obavijestiti najmanje 15 dana prije.' },
       { t: 'h', x: 'Ako imaš kredit ili minus' },
       { t: 'p', x: 'Kamata na kredit može ovisiti o paketu usluga koji sada koristiš. Prije promjene pitaj banku hoće li ti se kamata promijeniti i zatraži pisani odgovor. Kod stambenog kredita i malo viša kamata može pojesti cijelu uštedu na naknadama.' },
@@ -5895,6 +5973,9 @@ const BLOG_TEKST = {
 // this.blogVeza(): 'calc:<tab>' otvara kalkulator, 'calc:kamata:<gMode>' njegov
 // nacin rada, 'pok:<kategorija>' otvara pokazatelje.
 const BLOG_VEZE = {
+  'sto-se-mijenja-od-1-sijecnja-2027': [
+    { a: 'calc:placa', tip: 'Kalkulator', n: 'Obračun plaće', o: 'Upiši bruto i vidi koliko u tvom gradu dolazi na račun.' }
+  ],
   'hrvatski-investicijski-racun-hir': [
     { a: 'calc:kamata:rast', tip: 'Kalkulator', n: 'Rezultat ulaganja', o: 'Upiši koliko možeš ulagati mjesečno i vidi kako se ulog povećava tijekom godina uz odabrani prinos.' }
   ],
@@ -5999,6 +6080,10 @@ const BLOG_NAPOMENE = {
 };
 
 const OBJAVE = [
+{ yt: 'U6PylSO_CvA', kat: 'Gospodarstvo', datum: '1. siječnja 2027.', slug: 'sto-se-mijenja-od-1-sijecnja-2027',
+    naslov: 'Što se mijenja od 1. siječnja 2027.: sve na jednom mjestu',
+    opis: "Mirovine bez poreza, veći minimalac, skuplji paušalni obrt, porez na prazne stanove, besplatni bankomati i eRačun. Sve promjene u 2027. i što trebaš napraviti.",
+    istaknuto: "Porez na većinu mirovina se ukida, a minimalna plaća raste na 1.130 € bruto. Raste porez za paušaliste iznad 40.000 € i porez na nekretnine u više gradova." },
   { slika: '/assets/besplatni-racun-usporedba-banaka.webp', kat: 'Kartice', datum: '29. prosinca 2026.', slug: 'besplatni-racun-usporedba-banaka',
     naslov: 'Besplatni račun u banci: što nudi koja banka u 2027.',
     opis: 'Usporedba besplatnih računa u 18 banaka: cijena mobilne aplikacije, gotovina, online nalozi i dva besplatna podizanja na bankomatu druge banke.',
@@ -6918,6 +7003,7 @@ const META_POK = {
 
 const META_BLOG_INDEX = { title: 'Blog i video sadržaj o osobnim financijama' + SUFIKS, desc: 'Članci i video sadržaj o plaćama, kreditima, ulaganju, mirovinama i financijskim navikama u Hrvatskoj, napisani jasno i bez financijskog žargona.' };
 const META_BLOG_DESC = {
+  'sto-se-mijenja-od-1-sijecnja-2027': 'Mirovine bez poreza, veći minimalac, skuplji paušalni obrt, porez na prazne stanove, besplatni bankomati i eRačun. Sve promjene u 2027. i što trebaš napraviti.',
   'besplatni-racun-usporedba-banaka': 'Usporedba besplatnih računa u 18 banaka: cijena mobilne aplikacije, gotovina, online nalozi i dva besplatna podizanja na bankomatu druge banke.',
   'hrvatski-investicijski-racun-hir': 'Sabor je izglasao zakon o HIR-u: unutar računa nema hrvatskog poreza na dividende, kamate ni zaradu od prodaje. Prvi računi tek početkom drugog kvartala 2027.',
   'tko-je-bio-warren-buffett': 'Warren Buffett umro je s 96 godina. Kako je izgradio Berkshire Hathaway, koje je greške priznao i što je savjetovao običnim ulagačima?',
@@ -9072,7 +9158,10 @@ class Component extends DCLogic {
           blok.otvori = this.lnk(this.otvoriClanakSlug(b.clanak, b.sidro));
         }
         if (blok.isT) {
-          blok.minW = (170 + (b.stupci.length - 1) * 112) + 'px';
+          // `uska: true` (neobavezno): tablica s kratkim vrijednostima koja na mobitelu
+          // stane bez vodoravnog klizanja, pa nema najmanju širinu.
+          blok.razred = b.uska ? 'on-tbl on-tbl-uska' : 'on-tbl';
+          blok.minW = b.uska ? '0' : (170 + (b.stupci.length - 1) * 112) + 'px';
           blok.stupci = b.stupci.map((x) => ({ x: x }));
           blok.redovi = b.redovi.map((red, j) => {
             const veza = (b.veze || [])[j] || '';

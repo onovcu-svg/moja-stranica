@@ -607,6 +607,11 @@ Zadnje ažuriranje: 7. 12. 2026.
     [...] }`. `veze` i `logo` su neobavezni i poravnati s `redovi` po rednom
     broju (prazan niz = nema). Veza ide na prvi stupac samo ako počinje s
     `https://`. Na mobitelu se tablica pomiče unutar okvira, prvi stupac stoji.
+  - `uska: true` (neobavezno na `t`) — za tablicu s kratkim vrijednostima koja
+    na mobitelu stane bez vodoravnog klizanja: nema najmanju širinu, a do 600 px
+    ima manji razmak u ćelijama, vrijednosti u jednom retku i prvi stupac bez
+    zadane širine. Bez polja tablica je kao prije. Nakon dodavanja provjeriti na
+    360 i 375 px da stane (duga vrijednost se ne lomi pa širi tablicu).
   - Tablica nema `x`: novi tip bloka bez `x` mora se uvrstiti u `tekstBloka`
     (vrijeme čitanja).
   - Logotipi banaka: `assets/banke/` (preuzeti sa službenih stranica banaka
